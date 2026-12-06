@@ -1,0 +1,2692 @@
+<meta name="theme-color" content="#000000" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Configure Tailwind fonts and theme extensions
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Reference Living Design-System Tokens (#000000 pitch frame, #0b0d10 surface, #c6ff00 electric acid-lime) */
+    :root {
+      --bg-canvas: #000000;
+      --bg-card: #0a0c0f;
+      --bg-subtle: #12151a;
+      --border-hairline: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.26);
+      --text-primary: #ffffff;
+      --text-secondary: #b8c0cc;
+      --text-muted: #768091;
+      --accent: #c6ff00;
+      --accent-fg: #050607;
+      --accent-soft: rgba(198, 255, 0, 0.15);
+      --stroke-color: rgba(255, 255, 255, 0.48);
+    }
+
+    body.light-surface {
+      --bg-canvas: #e5e7eb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f4f6;
+      --border-hairline: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(15, 23, 42, 0.28);
+      --text-primary: #090a0c;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+      --stroke-color: rgba(9, 10, 12, 0.42);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    .ds-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ds-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .ds-border {
+      border-color: var(--border-hairline);
+    }
+
+    .ds-text-primary { color: var(--text-primary); }
+    .ds-text-secondary { color: var(--text-secondary); }
+    .ds-text-muted { color: var(--text-muted); }
+
+    .ds-accent-bg {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .ds-accent-text {
+      color: var(--accent);
+    }
+
+    .ds-accent-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hollow-display {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--stroke-color);
+    }
+
+    /* Custom Range Slider with Accent Thumb */
+    input[type="range"].ds-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].ds-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid #090a0c;
+    }
+
+    /* Floating Component Playground Motion matching reference angles */
+    @keyframes floatTileA {
+      0%, 100% { transform: rotate(-6deg) translateY(0px); }
+      50% { transform: rotate(-4.5deg) translateY(-6px); }
+    }
+    @keyframes floatTileB {
+      0%, 100% { transform: rotate(9deg) translateY(0px); }
+      50% { transform: rotate(7.5deg) translateY(-7px); }
+    }
+    @keyframes floatTileC {
+      0%, 100% { transform: rotate(4deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(-5px); }
+    }
+    @keyframes floatTileD {
+      0%, 100% { transform: rotate(-14deg) translateY(0px); }
+      50% { transform: rotate(-12deg) translateY(-5px); }
+    }
+
+    .anim-tile-a { animation: floatTileA 6.4s ease-in-out infinite; }
+    .anim-tile-b { animation: floatTileB 7.1s ease-in-out infinite; }
+    .anim-tile-c { animation: floatTileC 6.6s ease-in-out infinite; }
+    .anim-tile-d { animation: floatTileD 5.9s ease-in-out infinite; }
+
+    .motion-paused .anim-tile-a,
+    .motion-paused .anim-tile-b,
+    .motion-paused .anim-tile-c,
+    .motion-paused .anim-tile-d {
+      animation-play-state: paused !important;
+    }
+
+    .top-nav-active {
+      color: var(--text-primary) !important;
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong) !important;
+    }
+
+    button { cursor: pointer; }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- MAIN SHELL -->
+  <div class="max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- ================================================================== -->
+    <!-- LIVING DESIGN-SYSTEM TOP HEADER BAR (Reference 1000062066_2.jpg)   -->
+    <!-- ================================================================== -->
+    <header class="ds-card rounded-[1.75rem] px-4 sm:px-6 py-3.5 relative z-30">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Square Badge (NP / N) + Nyangore Payam & NSAHEE Portal -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="event.stopPropagation(); triggerUpload('logo-nsahee')" title="Upload NSAHEE Logo"
+                  class="w-9 h-9 rounded-lg ds-accent-bg font-display font-extrabold text-xs flex items-center justify-center overflow-hidden shrink-0 transition hover:opacity-90">
+            <img id="img-logo-nsahee" alt="NSAHEE Logo" class="w-full h-full object-cover hidden pointer-events-none" />
+            <span id="ph-logo-nsahee" class="pointer-events-none">NP</span>
+          </button>
+          <input type="file" id="file-logo-nsahee" accept="image/*" onchange="handleImageUpload(event, 'logo-nsahee')" class="hidden" />
+
+          <button type="button" onclick="event.stopPropagation(); triggerUpload('logo-payam')" title="Upload Payam Logo"
+                  class="w-8 h-8 rounded-full ds-subtle text-[10px] font-bold ds-text-secondary flex items-center justify-center overflow-hidden shrink-0 transition hover:opacity-90">
+            <img id="img-logo-payam" alt="Nyangore Payam Logo" class="w-full h-full object-cover hidden pointer-events-none" />
+            <span id="ph-logo-payam" class="pointer-events-none">N</span>
+          </button>
+          <input type="file" id="file-logo-payam" accept="image/*" onchange="handleImageUpload(event, 'logo-payam')" class="hidden" />
+
+          <button type="button" onclick="switchTab('dashboard')" class="text-left min-w-0">
+            <span class="block font-display font-bold text-sm ds-text-primary truncate">Nyangore Payam &bull; NSAHEE Portal</span>
+            <span class="hidden sm:block text-[11px] ds-text-muted truncate">This portal is a living Nyangore community &amp; academic system. Try creating a theme</span>
+          </button>
+        </div>
+
+        <!-- Inline Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-1" id="top-desktop-nav">
+          <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard"
+                  class="top-nav-btn top-nav-active px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition">
+            Dashboard
+          </button>
+          <button type="button" onclick="switchTab('scholars')" id="nav-scholars"
+                  class="top-nav-btn px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition inline-flex items-center gap-1.5">
+            <span>Scholars</span>
+            <span id="nav-scholar-badge" class="text-[10px] font-bold px-1.5 py-0.2 rounded-full ds-accent-soft">8</span>
+          </button>
+          <button type="button" onclick="switchTab('board')" id="nav-board"
+                  class="top-nav-btn px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition">
+            NSAHEE Board
+          </button>
+          <button type="button" onclick="switchTab('map-views')" id="nav-map-views"
+                  class="top-nav-btn px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition">
+            Map &amp; Views
+          </button>
+          <button type="button" onclick="switchTab('future-plan')" id="nav-future-plan"
+                  class="top-nav-btn px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition">
+            Future Plan
+          </button>
+          <button type="button" onclick="switchTab('news')" id="nav-news"
+                  class="top-nav-btn px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition">
+            News
+          </button>
+          <button type="button" onclick="switchTab('about-vision')" id="nav-about-vision"
+                  class="top-nav-btn px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition">
+            History &amp; Vision
+          </button>
+          <button type="button" onclick="switchTab('admin')" id="nav-admin"
+                  class="top-nav-btn px-3 py-1.5 rounded-full text-xs font-medium border border-transparent ds-text-secondary hover:ds-text-primary transition">
+            Admin
+          </button>
+        </nav>
+
+        <!-- Right Controls: Live Real-Time Clock + Swatches + Light/Dark + Save + AI Theme -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Live Real-Time Clock & Date Pill -->
+          <button type="button" onclick="toggleClockTimezoneMode()" title="Click to toggle Local/EAT and UTC"
+                  class="ds-subtle rounded-full px-3 py-1.5 flex items-center gap-2 text-left hover:opacity-90 transition">
+            <span class="w-2 h-2 rounded-full ds-accent-bg animate-pulse shrink-0"></span>
+            <span id="header-live-clock" class="text-[11px] font-mono font-bold ds-text-primary tabular-nums">--:--:--</span>
+            <span id="header-live-date" class="hidden 2xl:inline text-[10px] font-mono ds-text-muted">---</span>
+          </button>
+
+          <!-- Swatch Dots (White, Coral, Periwinkle, Acid Lime default active, Amber, Orchid) -->
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full ds-subtle" title="Accent Swatches">
+            <button type="button" onclick="setAccentTheme('#ffffff', '#050607')" class="w-3.5 h-3.5 rounded-full bg-white hover:scale-125 transition" title="White"></button>
+            <button type="button" onclick="setAccentTheme('#f97316', '#050607')" class="w-3.5 h-3.5 rounded-full bg-[#f97316] hover:scale-125 transition" title="Coral"></button>
+            <button type="button" onclick="setAccentTheme('#6366f1', '#ffffff')" class="w-3.5 h-3.5 rounded-full bg-[#6366f1] hover:scale-125 transition" title="Periwinkle"></button>
+            <button type="button" onclick="setAccentTheme('#c6ff00', '#050607')" class="w-3.5 h-3.5 rounded-full bg-[#c6ff00] ring-2 ring-white/60 hover:scale-125 transition" title="Acid Lime"></button>
+            <button type="button" onclick="setAccentTheme('#eab308', '#050607')" class="w-3.5 h-3.5 rounded-full bg-[#eab308] hover:scale-125 transition" title="Solar Amber"></button>
+            <button type="button" onclick="setAccentTheme('#a855f7', '#ffffff')" class="w-3.5 h-3.5 rounded-full bg-[#a855f7] hover:scale-125 transition" title="Orchid"></button>
+          </div>
+
+          <!-- Light / Dark Mode Toggle -->
+          <button type="button" onclick="toggleSurfaceMode()" title="Toggle Light / Dark Mode"
+                  class="w-8 h-8 rounded-full ds-subtle flex items-center justify-center ds-text-secondary hover:ds-text-primary transition">
+            <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+
+          <!-- Save / Export Self-Contained Portal Button -->
+          <button type="button" onclick="exportSelfContainedHtml()" title="Download HTML with all photos saved"
+                  class="w-8 h-8 rounded-full ds-subtle flex items-center justify-center text-xs font-mono ds-text-secondary hover:ds-text-primary transition">
+            {}
+          </button>
+
+          <!-- Activity Bell -->
+          <button type="button" onclick="event.stopPropagation(); toggleNotifsDropdown()" title="Portal Activity"
+                  class="w-8 h-8 rounded-full ds-subtle flex items-center justify-center ds-text-secondary hover:ds-text-primary transition relative">
+            <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span id="notif-dot" class="w-2 h-2 rounded-full ds-accent-bg absolute top-1.5 right-1.5 hidden pointer-events-none"></span>
+          </button>
+
+          <!-- AI Theme Pill Button (Matching Reference Top-Right Pill) -->
+          <button type="button" onclick="generateAiTheme()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full ds-subtle hover:border-white/30 text-xs font-semibold ds-text-primary transition">
+            <span class="ds-accent-text">&#10024;</span>
+            <span>AI theme</span>
+          </button>
+
+          <!-- Mobile Drawer Trigger -->
+          <button type="button" onclick="toggleMobileNav()" class="xl:hidden p-2 rounded-full ds-subtle ds-text-primary">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Compact Navigation Strip -->
+      <div id="mobile-nav-strip" class="hidden xl:hidden flex-wrap gap-1.5 pt-3 mt-3 border-t ds-border">
+        <button type="button" onclick="switchTab('dashboard')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">Dashboard</button>
+        <button type="button" onclick="switchTab('scholars')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">Scholars</button>
+        <button type="button" onclick="switchTab('board')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">NSAHEE Board</button>
+        <button type="button" onclick="switchTab('map-views')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">Map &amp; Views</button>
+        <button type="button" onclick="switchTab('future-plan')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">Future Plan</button>
+        <button type="button" onclick="switchTab('news')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">News</button>
+        <button type="button" onclick="switchTab('about-vision')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">History &amp; Vision</button>
+        <button type="button" onclick="switchTab('admin')" class="px-3 py-1.5 rounded-full ds-subtle text-xs font-semibold ds-text-primary">Admin</button>
+      </div>
+
+      <!-- Activity Dropdown -->
+      <div id="notif-dropdown" onclick="event.stopPropagation()" class="hidden absolute right-4 top-16 w-80 sm:w-96 ds-card rounded-2xl shadow-2xl z-50 overflow-hidden">
+        <div class="px-4 py-3 border-b ds-border flex items-center justify-between ds-subtle">
+          <span class="text-xs font-bold ds-text-primary">Portal Activity</span>
+          <button type="button" onclick="markAllNotifsRead()" class="text-[11px] font-semibold ds-accent-text hover:underline">Mark all read</button>
+        </div>
+        <div id="notif-list" class="max-h-64 overflow-y-auto divide-y ds-border"></div>
+      </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 1: DASHBOARD (Component Playground + Split Hero + Live Hub)  -->
+    <!-- ================================================================== -->
+    <main id="view-dashboard" class="tab-view space-y-5">
+
+      <!-- COMPONENT PLAYGROUND + SPLIT DISPLAY HERO (Matching 1000062066_2.jpg) -->
+      <section id="hero-playground-section" class="ds-card rounded-[2rem] p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+        <!-- Top Micro Header: Component playground + Pause motion -->
+        <div class="flex items-center justify-between text-xs ds-text-muted mb-6">
+          <span>Component playground</span>
+          <button type="button" id="motion-toggle-btn" onclick="togglePlaygroundMotion()" class="underline hover:ds-text-primary transition">
+            Pause motion
+          </button>
+        </div>
+
+        <!-- Floating Angled Component Stage -->
+        <div class="relative py-3 sm:py-5 mb-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+
+            <!-- Left Angled Inputs & Pill ("Type here...", "Search scholars...", "Write your notes...", "Edit scholar props", "Button") -->
+            <div class="lg:col-span-4 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2 anim-tile-d">
+                <input id="playground-quick-note" type="text" placeholder="Type here..."
+                       class="ds-subtle rounded-xl px-3 py-2 text-xs ds-text-primary placeholder:ds-text-muted focus:outline-none" />
+                <div class="relative">
+                  <input id="global-search" type="text" placeholder="Search scholars..."
+                         class="w-full ds-subtle rounded-xl px-3 py-2 text-xs ds-text-primary placeholder:ds-text-muted focus:outline-none" />
+                  <button type="button" id="clear-search-btn" onclick="clearGlobalSearch()" title="Clear search"
+                          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs ds-text-secondary font-bold">&times;</button>
+                  <div id="search-results-dropdown" class="hidden absolute left-0 right-0 mt-1.5 w-72 ds-card rounded-2xl shadow-2xl z-50 max-h-72 overflow-y-auto"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 anim-tile-a">
+                <div onclick="switchTab('future-plan')" class="ds-subtle rounded-xl p-3 text-xs ds-text-muted cursor-pointer h-20 flex items-start">
+                  Write your notes...
+                </div>
+                <div onclick="switchTab('board')" class="ds-subtle rounded-xl p-3 text-xs ds-text-secondary cursor-pointer h-20 flex items-center justify-center text-center">
+                  Edit scholar props
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" onclick="openModal('register-modal')"
+                        class="px-4 py-1.5 rounded-full ds-accent-bg text-xs font-bold hover:opacity-90 transition">
+                  Button &bull; + Scholar
+                </button>
+
+                <div class="flex items-center gap-2 text-xs ds-text-secondary">
+                  <span class="w-4 h-4 rounded ds-accent-bg inline-flex items-center justify-center text-[10px] font-extrabold">&#10003;</span>
+                  <span>Auto-layout enabled</span>
+                  <button type="button" onclick="event.stopPropagation(); triggerUpload('playground-avatar')" title="Upload Badge Photo"
+                          class="w-7 h-7 rounded-full ds-subtle ring-2 ring-[var(--accent)] flex items-center justify-center text-[10px] font-bold ds-text-primary overflow-hidden shrink-0">
+                    <img id="img-playground-avatar" alt="Badge" class="w-full h-full object-cover hidden pointer-events-none" />
+                    <span id="ph-playground-avatar" class="pointer-events-none">NP</span>
+                  </button>
+                  <input type="file" id="file-playground-avatar" accept="image/*" onchange="handleImageUpload(event, 'playground-avatar')" class="hidden" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Center-Left Card ("Scholar & View card" + Details / Add) -->
+            <div class="lg:col-span-3 flex justify-center">
+              <div class="w-full max-w-[230px] ds-subtle rounded-2xl p-3.5 shadow-xl anim-tile-a">
+                <div onclick="switchTab('map-views')" class="h-24 rounded-xl ds-card flex items-center justify-center mb-3 cursor-pointer overflow-hidden relative group">
+                  <img id="img-playground-card" alt="Scholar & View Preview" class="absolute inset-0 w-full h-full object-cover hidden pointer-events-none" />
+                  <svg id="ph-playground-card" class="w-6 h-6 ds-text-muted group-hover:scale-110 transition pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <div class="font-display font-bold text-xs ds-text-primary">Scholar &amp; View card</div>
+                <div class="text-[10px] ds-text-muted mb-3">Scholars registry + Payam views</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="switchTab('scholars')" class="py-1.5 px-2.5 rounded-full ds-card text-[11px] font-semibold ds-text-primary hover:opacity-90">
+                    Details
+                  </button>
+                  <button type="button" onclick="openModal('register-modal')" class="py-1.5 px-2.5 rounded-full ds-accent-bg text-[11px] font-bold hover:opacity-90">
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center-Right Angled Card ("Publish update" + SLOT + Cancel / Confirm + Overview/Specs/Docs + On Toggle) -->
+            <div class="lg:col-span-3 flex flex-col items-center gap-2.5">
+              <div class="w-full max-w-[245px] ds-subtle rounded-2xl p-3.5 shadow-xl anim-tile-b">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-display font-bold text-xs ds-text-primary">Publish update</span>
+                  <span class="w-4 h-4 rounded-full ds-card flex items-center justify-center text-[10px] ds-text-muted">+</span>
+                </div>
+                <p class="text-[10px] ds-text-muted mb-2.5">Review before posting to the Payam hub</p>
+                <div class="rounded-xl ds-card py-4 px-3 text-center text-[10px] font-mono ds-text-muted mb-3">
+                  SLOT &bull; <span id="playground-clock-inline" class="ds-text-primary font-bold tabular-nums">--:--:--</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="switchTab('future-plan')" class="py-1.5 rounded-full ds-card text-[11px] font-semibold ds-text-secondary">
+                    Cancel
+                  </button>
+                  <button type="button" onclick="switchTab('news')" class="py-1.5 rounded-full ds-accent-bg text-[11px] font-bold">
+                    Confirm
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-1">
+                <div class="inline-flex items-center gap-1 ds-subtle px-2 py-1 rounded-full text-[10px]">
+                  <span class="px-2 py-0.5 rounded-full ds-accent-bg font-bold">Overview</span>
+                  <button type="button" onclick="switchTab('scholars')" class="px-1.5 ds-text-secondary hover:ds-text-primary">Specs</button>
+                  <button type="button" onclick="switchTab('about-vision')" class="px-1.5 ds-text-secondary hover:ds-text-primary">Docs</button>
+                </div>
+
+                <button type="button" onclick="toggleLiveStatusPill(this)" class="inline-flex items-center gap-1.5">
+                  <span class="w-8 h-4 rounded-full ds-accent-bg p-0.5 flex items-center justify-end transition">
+                    <span class="w-3 h-3 rounded-full bg-[#090a0c] block"></span>
+                  </span>
+                  <span class="text-xs font-semibold ds-text-primary">On</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Cluster: Mini Calendar (20..31), "Changes saved" Toast, "DS Design tokens", Slider ("62") -->
+            <div class="lg:col-span-2 flex flex-col gap-2.5 items-stretch lg:items-end">
+              <div class="w-full max-w-[200px] ds-subtle rounded-xl p-2.5 anim-tile-c">
+                <div class="grid grid-cols-6 gap-1 text-[10px] font-mono text-center ds-text-muted">
+                  <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+                  <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+                  <span id="calendar-live-day" class="ds-accent-bg font-bold rounded-full flex items-center justify-center h-5">31</span>
+                </div>
+              </div>
+
+              <div class="w-full max-w-[215px] ds-subtle rounded-xl px-3 py-2 flex items-center gap-2 anim-tile-c">
+                <span class="w-4 h-4 rounded-full ds-accent-bg flex items-center justify-center text-[10px] font-extrabold shrink-0">&#10003;</span>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold ds-text-primary truncate">Changes saved</div>
+                  <div class="text-[10px] ds-text-muted truncate">Portal tokens synced</div>
+                </div>
+              </div>
+
+              <div onclick="switchTab('about-vision')" class="w-full max-w-[215px] ds-subtle rounded-xl px-3 py-2 flex items-center gap-2.5 cursor-pointer anim-tile-d">
+                <span class="w-7 h-7 rounded-lg ds-accent-bg flex items-center justify-center text-xs font-extrabold shrink-0">DS</span>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold ds-text-primary truncate">Design tokens</div>
+                  <div class="text-[10px] ds-text-muted truncate">Color &bull; Spacing &bull; Radius</div>
+                </div>
+              </div>
+
+              <div class="w-full max-w-[215px] ds-subtle rounded-xl px-3 py-2 flex items-center gap-2">
+                <span id="slider-readout" class="text-[11px] font-mono ds-text-secondary w-6 tabular-nums">62</span>
+                <input id="playground-slider" type="range" min="1" max="100" value="62"
+                       oninput="document.getElementById('slider-readout').textContent = this.value"
+                       class="ds-slider flex-1" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ALL-CAPS TRACKING LABEL + OVERSIZED SPLIT DISPLAY HEADLINE (Matching Screenshot) -->
+        <div class="max-w-4xl pt-2">
+          <div class="text-[11px] font-bold uppercase tracking-[0.18em] ds-accent-text mb-3">
+            NYANGORE PAYAM &bull; ULANG COUNTY &bull; NSAHEE ACADEMIC PORTAL
+          </div>
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[68px] leading-[1.02] tracking-tight">
+            <span class="block ds-text-primary">Build Nyangore&rsquo;s future</span>
+            <span class="block hollow-display">make sense.</span>
+          </h1>
+          <p class="text-sm sm:text-base ds-text-secondary mt-5 max-w-2xl leading-relaxed">
+            I organize the parts of our Payam that build lasting progress: <strong class="ds-text-primary font-semibold">scholars, board leaders, live map, future plan and the essays that guide them.</strong> When records are clear, Nyangore grows faster and every scholar steps forward.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mt-6">
+            <button type="button" onclick="switchTab('scholars')"
+                    class="inline-flex items-center gap-2 ds-accent-bg text-xs sm:text-sm font-bold px-5 py-3 rounded-full hover:opacity-90 transition">
+              <span>Explore scholars</span>
+              <span>&darr;</span>
+            </button>
+            <button type="button" onclick="switchTab('board')"
+                    class="inline-flex items-center gap-2 ds-subtle hover:opacity-90 ds-text-primary text-xs sm:text-sm font-semibold px-5 py-3 rounded-full transition">
+              <span>NSAHEE Board</span>
+              <span>&nearr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 2: SCHOLARS GROWTH CHART + RECENTLY REGISTERED SCHOLARS FEED -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+        <!-- Left (5 cols): Scholars Growth Wave -->
+        <div class="xl:col-span-5 ds-card rounded-[2rem] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <h2 class="font-display font-bold text-sm ds-text-primary">Scholars Growth &amp; Activity</h2>
+                <p class="text-[11px] ds-text-muted">Live updates on student self-registration</p>
+              </div>
+              <button type="button" onclick="switchTab('scholars')"
+                      class="text-[11px] font-semibold ds-subtle ds-text-primary px-3 py-1 rounded-full hover:opacity-90 transition">
+                Directory &rarr;
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-baseline gap-2.5 mt-2 mb-3">
+              <span id="dash-scholar-total" class="font-display font-extrabold text-3xl ds-text-primary">8</span>
+              <span id="dash-tier-breakdown" class="text-xs ds-text-secondary">2 Ongoing &bull; 3 Grad &bull; 2 Master &bull; 1 PhD</span>
+              <span class="text-[11px] font-bold ds-accent-soft px-2 py-0.5 rounded-full">Live</span>
+            </div>
+          </div>
+
+          <div class="w-full">
+            <svg id="area-growth-svg" viewBox="0 0 420 120" class="w-full h-28 overflow-visible">
+              <defs>
+                <linearGradient id="accentAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="wave-grad-stop" offset="0%" stop-color="#c6ff00" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#c6ff00" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="24" x2="420" y2="24" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+              <line x1="0" y1="60" x2="420" y2="60" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+              <line x1="0" y1="96" x2="420" y2="96" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+              <path id="area-wave-fill" fill="url(#accentAreaGrad)" d="" />
+              <path id="area-wave-stroke" fill="none" stroke="#c6ff00" stroke-width="2.5" stroke-linecap="round" d="" />
+            </svg>
+            <div class="flex justify-between text-[10px] ds-text-muted font-mono px-1 mt-1">
+              <span>Start</span>
+              <span>Ongoing</span>
+              <span>Graduated</span>
+              <span>Master</span>
+              <span>PhD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (7 cols): Live Recently Registered Scholars Feed -->
+        <div class="xl:col-span-7 ds-card rounded-[2rem] p-6 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider ds-accent-text">Live Student Registry</span>
+              <h2 class="font-display font-bold text-base ds-text-primary">Recently Registered Scholars</h2>
+              <p class="text-[11px] ds-text-muted">Newly self-registered students appear here immediately in the Nyangore database</p>
+            </div>
+            <button type="button" onclick="openModal('register-modal')"
+                    class="text-xs font-bold ds-accent-bg px-3.5 py-2 rounded-full transition shrink-0">
+              + Add Scholar
+            </button>
+          </div>
+
+          <div id="dash-recent-scholars" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- ROW 3: CIVIC SCHEDULE + PORTAL READINESS RINGS -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <div class="xl:col-span-7 ds-card rounded-[2rem] p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <div id="schedule-day-label" class="font-display font-bold text-sm ds-text-primary">Mon, Oct 12</div>
+              <div class="text-[11px] ds-text-muted">Nyangore Civic &amp; Academic Schedule</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="cycleSchedule(-1)" class="w-7 h-7 rounded-full ds-subtle flex items-center justify-center text-xs ds-text-primary">&lsaquo;</button>
+              <button type="button" onclick="cycleSchedule(1)" class="w-7 h-7 rounded-full ds-subtle flex items-center justify-center text-xs ds-text-primary">&rsaquo;</button>
+            </div>
+          </div>
+          <div id="schedule-blocks" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="xl:col-span-5 ds-card rounded-[2rem] p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-display font-bold text-sm ds-text-primary">Portal Readiness</h2>
+              <p class="text-[11px] ds-text-muted">Click a ring to inspect or filter</p>
+            </div>
+            <button type="button" onclick="switchTab('map-views')"
+                    class="text-[11px] font-semibold ds-subtle ds-text-primary px-3 py-1 rounded-full">
+              Views &rarr;
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center my-auto">
+            <button type="button" onclick="jumpToTier('Ongoing')" class="flex flex-col items-center group">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7" />
+                <circle id="ring-ongoing-grad" cx="40" cy="40" r="32" fill="none" stroke="#c6ff00" stroke-width="7"
+                        stroke-dasharray="201" stroke-dashoffset="54" stroke-linecap="round" />
+              </svg>
+              <span id="ring-pct-1" class="font-display font-extrabold text-sm ds-text-primary -mt-12 mb-7">63%</span>
+              <span class="text-[11px] font-semibold ds-text-secondary">Ongoing &amp; Grad</span>
+            </button>
+
+            <button type="button" onclick="jumpToTier('Master')" class="flex flex-col items-center group">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7" />
+                <circle id="ring-postgrad" cx="40" cy="40" r="32" fill="none" stroke="#818cf8" stroke-width="7"
+                        stroke-dasharray="201" stroke-dashoffset="156" stroke-linecap="round" />
+              </svg>
+              <span id="ring-pct-2" class="font-display font-extrabold text-sm ds-text-primary -mt-12 mb-7">38%</span>
+              <span class="text-[11px] font-semibold ds-text-secondary">Master &amp; PhD</span>
+            </button>
+
+            <button type="button" onclick="switchTab('map-views')" class="flex flex-col items-center group">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7" />
+                <circle id="ring-views" cx="40" cy="40" r="32" fill="none" stroke="#f97316" stroke-width="7"
+                        stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" />
+              </svg>
+              <span id="ring-pct-3" class="font-display font-extrabold text-sm ds-text-primary -mt-12 mb-7">0%</span>
+              <span class="text-[11px] font-semibold ds-text-secondary">Map &amp; Gallery</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: SCHOLARS DIRECTORY                                         -->
+    <!-- ================================================================== -->
+    <section id="view-scholars" class="tab-view hidden ds-card rounded-[2.25rem] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Nyangore Academic Database</span>
+          <h1 class="font-display font-extrabold text-2xl ds-text-primary">Scholars Directory</h1>
+          <p class="text-xs ds-text-secondary mt-0.5">Ongoing, Graduated, Master, and PhD scholars from Nyangore Payam.</p>
+        </div>
+        <button type="button" onclick="openModal('register-modal')"
+                class="ds-accent-bg text-xs font-bold px-5 py-2.5 rounded-full transition">
+          + Register Now
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <button type="button" onclick="setScholarFilter('ALL')" id="tier-btn-ALL" class="tier-filter-btn p-4 rounded-[1.5rem] ds-accent-bg text-left transition">
+          <div id="count-ALL" class="font-display font-extrabold text-xl pointer-events-none">0</div>
+          <div class="text-xs opacity-80 pointer-events-none">All Scholars</div>
+        </button>
+        <button type="button" onclick="setScholarFilter('Ongoing')" id="tier-btn-Ongoing" class="tier-filter-btn p-4 rounded-[1.5rem] ds-subtle ds-text-primary text-left transition">
+          <div id="count-Ongoing" class="font-display font-extrabold text-xl pointer-events-none">0</div>
+          <div class="text-xs ds-text-secondary pointer-events-none">Ongoing</div>
+        </button>
+        <button type="button" onclick="setScholarFilter('Graduated')" id="tier-btn-Graduated" class="tier-filter-btn p-4 rounded-[1.5rem] ds-subtle ds-text-primary text-left transition">
+          <div id="count-Graduated" class="font-display font-extrabold text-xl pointer-events-none">0</div>
+          <div class="text-xs ds-text-secondary pointer-events-none">Graduated</div>
+        </button>
+        <button type="button" onclick="setScholarFilter('Master')" id="tier-btn-Master" class="tier-filter-btn p-4 rounded-[1.5rem] ds-subtle ds-text-primary text-left transition">
+          <div id="count-Master" class="font-display font-extrabold text-xl pointer-events-none">0</div>
+          <div class="text-xs ds-text-secondary pointer-events-none">Master</div>
+        </button>
+        <button type="button" onclick="setScholarFilter('PhD')" id="tier-btn-PhD" class="tier-filter-btn p-4 rounded-[1.5rem] ds-subtle ds-text-primary text-left transition">
+          <div id="count-PhD" class="font-display font-extrabold text-xl pointer-events-none">0</div>
+          <div class="text-xs ds-text-secondary pointer-events-none">PhD</div>
+        </button>
+      </div>
+
+      <input type="text" id="directory-search" oninput="renderScholarsTable()" placeholder="Filter by scholar name, field of study, or university..."
+             class="w-full sm:max-w-md ds-subtle rounded-[1.1rem] px-4 py-2.5 text-xs ds-text-primary placeholder:ds-text-muted focus:outline-none" />
+
+      <div class="overflow-x-auto border ds-border rounded-[1.5rem]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="ds-subtle ds-text-secondary text-[11px] font-bold uppercase border-b ds-border">
+              <th class="py-3 px-4">Full Name</th>
+              <th class="py-3 px-4">Academic Level</th>
+              <th class="py-3 px-4">Field of Study</th>
+              <th class="py-3 px-4">University / Institution</th>
+              <th class="py-3 px-4">Year</th>
+            </tr>
+          </thead>
+          <tbody id="scholar-tbody" class="divide-y ds-border"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 3: NSAHEE NEW BOARD & ACADEMIC BOARD                          -->
+    <!-- ================================================================== -->
+    <section id="view-board" class="tab-view hidden space-y-4">
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Nyangore Students Association in Higher Education in Ethiopia (NSAHEE) New Board</span>
+        <h1 class="font-display font-extrabold text-2xl ds-text-primary mb-1">NSAHEE New Board Members</h1>
+        <p class="text-xs ds-text-secondary mb-5">Executive Board, Gender Development Affair, and Advisor Board members. Editing names, bios, or photos requires admin password authentication.</p>
+        <div id="full-board-grid" class="space-y-6"></div>
+      </div>
+
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Academic Board</span>
+            <h2 class="font-display font-bold text-xl ds-text-primary">Nyangore Academic Board Charter</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEditEssayModal('academicBoard')" class="text-xs font-semibold ds-subtle ds-text-primary px-3.5 py-1.5 rounded-full">Modify Text</button>
+            <button type="button" onclick="openEssayModal('academicBoard')" class="text-xs font-bold ds-accent-bg px-3.5 py-1.5 rounded-full">Reader View</button>
+          </div>
+        </div>
+        <div id="essay-inline-academicBoard" class="space-y-3.5 text-sm ds-text-secondary leading-7"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 4: NYANGORE ON MAP & PHOTO GALLERY SLOTS                      -->
+    <!-- ================================================================== -->
+    <section id="view-map-views" class="tab-view hidden space-y-4">
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Nyangore on Map</span>
+            <h1 class="font-display font-extrabold text-2xl ds-text-primary">Ulang &amp; Nyangore Payam Map</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportSelfContainedHtml()"
+                    class="text-xs font-bold ds-accent-bg px-4 py-2 rounded-full transition">
+              Download Updated HTML (With All Photos Saved)
+            </button>
+            <a id="map-open" href="https://www.google.com/maps/search/Ulang+South+Sudan" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-semibold ds-subtle ds-text-primary px-4 py-2 rounded-full transition">
+              Open on Google Maps &nearr;
+            </a>
+          </div>
+        </div>
+        <div id="map-places" class="flex flex-wrap gap-2 mb-3"></div>
+        <iframe id="live-map" class="w-full h-96 rounded-[1.75rem] border ds-border" title="Live map of Nyangore, Sobat River and Ulang County" loading="lazy" src="https://maps.google.com/maps?q=Nyangore%2C%20Ulang%20County%2C%20South+Sudan&t=m&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+        <div class="flex flex-wrap items-center gap-3 mt-3 text-xs">
+          <a id="map-dir" target="_blank" rel="noopener noreferrer" class="font-semibold ds-accent-text hover:underline">Get directions &nearr;</a>
+          <span id="map-admin"></span>
+          <span class="ds-text-muted">If the map does not load here, use Open on Google Maps.</span>
+        </div>
+      </div>
+
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <h2 class="font-display font-bold text-lg ds-text-primary mb-3">Nyangore View</h2>
+        <div id="grid-nyangore-view" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+      </div>
+
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <h2 class="font-display font-bold text-lg ds-text-primary mb-3">Nyangore Current School View</h2>
+        <div id="grid-school-view" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <h2 class="font-display font-bold text-lg ds-text-primary mb-3">Nyangore Hospital View</h2>
+        <div id="grid-hospital-view" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <h2 class="font-display font-bold text-lg ds-text-primary mb-3">Nyangore Market View</h2>
+        <div id="grid-market-view" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 5: NYANGORE FUTURE PLAN, BANNERS & ADD SUGGESTION FORM        -->
+    <!-- ================================================================== -->
+    <section id="view-future-plan" class="tab-view hidden space-y-4">
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Nyangore Future Plan &bull; Key Idea</span>
+            <h1 class="font-display font-extrabold text-2xl ds-text-primary">Future Development Masterplan</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEditEssayModal('futurePlan')" class="text-xs font-semibold ds-subtle ds-text-primary px-3.5 py-1.5 rounded-full">Modify Text</button>
+            <button type="button" onclick="openEssayModal('futurePlan')" class="text-xs font-bold ds-accent-bg px-3.5 py-1.5 rounded-full">Reader View</button>
+          </div>
+        </div>
+
+        <div id="essay-inline-futurePlan" class="space-y-3.5 text-sm ds-text-secondary leading-7 ds-subtle p-5 rounded-[1.75rem]"></div>
+
+        <div>
+          <h3 class="font-display font-bold text-sm ds-text-primary mb-2">Future Hospital View</h3>
+          <div onclick="handleBannerClick('future-hospital')"
+               class="border-2 border-dashed ds-border rounded-[1.75rem] ds-subtle aspect-[21/8] w-full flex items-center justify-center cursor-pointer relative overflow-hidden transition">
+            <img id="img-future-hospital" alt="Future Hospital View" class="absolute inset-0 w-full h-full object-cover hidden pointer-events-none" />
+            <span id="ph-future-hospital" class="text-xs font-semibold ds-text-secondary pointer-events-none">+ Upload Future Hospital Architectural Photo</span>
+          </div>
+          <input type="file" id="file-future-hospital" accept="image/*" onchange="handleImageUpload(event, 'future-hospital')" class="hidden" />
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-sm ds-text-primary mb-2">Future School View</h3>
+          <div onclick="handleBannerClick('future-school')"
+               class="border-2 border-dashed ds-border rounded-[1.75rem] ds-subtle aspect-[21/8] w-full flex items-center justify-center cursor-pointer relative overflow-hidden transition">
+            <img id="img-future-school" alt="Future School View" class="absolute inset-0 w-full h-full object-cover hidden pointer-events-none" />
+            <span id="ph-future-school" class="text-xs font-semibold ds-text-secondary pointer-events-none">+ Upload Future School Campus Photo</span>
+          </div>
+          <input type="file" id="file-future-school" accept="image/*" onchange="handleImageUpload(event, 'future-school')" class="hidden" />
+        </div>
+      </div>
+
+      <!-- Add Suggestion Future -->
+      <div class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <h2 class="font-display font-bold text-lg ds-text-primary mb-1">Add Suggestion for Future Plan</h2>
+        <p class="text-xs ds-text-secondary mb-4">Submit suggestions for Nyangore's future plan.</p>
+        <form id="suggestion-form" onsubmit="handleSuggestionSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="sug-name" required placeholder="Your Full Name" class="ds-subtle rounded-[1.1rem] px-4 py-2.5 text-xs ds-text-primary" />
+          <input type="email" id="sug-email" required placeholder="Your Email Address" class="ds-subtle rounded-[1.1rem] px-4 py-2.5 text-xs ds-text-primary" />
+          <textarea id="sug-text" required rows="3" placeholder="Write your suggestion for Nyangore's future plan..." class="sm:col-span-2 ds-subtle rounded-[1.1rem] px-4 py-2.5 text-xs ds-text-primary"></textarea>
+          <div class="sm:col-span-2">
+            <button type="submit" class="ds-accent-bg text-xs font-bold px-5 py-2.5 rounded-full transition">Submit Suggestion</button>
+          </div>
+        </form>
+        <div id="suggestion-list" class="mt-4 space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 6: DAILY POST / MEDIA NEWS & SUBSCRIBE TO US                  -->
+    <!-- ================================================================== -->
+    <section id="view-news" class="tab-view hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 ds-card rounded-[2.25rem] p-6 sm:p-8">
+          <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Daily Post on the Website</span>
+          <h1 class="font-display font-extrabold text-2xl ds-text-primary mb-4">Media News &amp; Post New Idea</h1>
+          <form id="news-form" onsubmit="handleNewsSubmit(event)" class="space-y-2.5 ds-subtle p-4 rounded-[1.75rem] mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="text" id="news-title" required placeholder="Headline / New Idea..." class="ds-card rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary" />
+              <input type="text" id="news-author" required placeholder="Author / Office" class="ds-card rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary" />
+            </div>
+            <textarea id="news-body" required rows="3" placeholder="Write daily update or new idea..." class="w-full ds-card rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary"></textarea>
+            <button type="submit" class="ds-accent-bg text-xs font-bold px-5 py-2 rounded-full transition">Post New Idea</button>
+          </form>
+          <div id="media-news-feed" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-4 ds-card rounded-[2.25rem] p-6 sm:p-8 h-fit">
+          <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Subscribe to Us</span>
+          <h2 class="font-display font-bold text-lg ds-text-primary mt-0.5 mb-1.5">Daily Update Alerts</h2>
+          <p class="text-xs ds-text-secondary mb-3">Subscribe for daily updates whenever there's a new post on the website.</p>
+          <form id="subscribe-form" onsubmit="handleSubscribeSubmit(event)" class="space-y-2.5">
+            <input type="email" id="sub-email" required placeholder="you@example.com" class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2.5 text-xs ds-text-primary" />
+            <button type="submit" class="w-full ds-accent-bg text-xs font-bold py-2.5 rounded-full transition">Subscribe</button>
+          </form>
+          <div class="mt-4 pt-3 border-t ds-border text-xs ds-text-secondary flex justify-between">
+            <span>Subscribers</span>
+            <span id="sub-count" class="font-bold ds-text-primary">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 7: ABOUT, HISTORY, SECOND CITY, VISION & MISSION              -->
+    <!-- ================================================================== -->
+    <section id="view-about-vision" class="tab-view hidden space-y-4">
+      <article class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="event.stopPropagation(); triggerUpload('logo-about')" class="w-14 h-14 rounded-full ds-subtle flex items-center justify-center text-[10px] font-bold ds-text-secondary overflow-hidden shrink-0">
+              <img id="img-logo-about" alt="History of Nyangore Emblem" class="w-full h-full object-cover hidden pointer-events-none" />
+              <span id="ph-logo-about" class="pointer-events-none">NP</span>
+            </button>
+            <input type="file" id="file-logo-about" accept="image/*" onchange="handleImageUpload(event, 'logo-about')" class="hidden" />
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">History of Nyangore Payam &bull; Full Monograph</span>
+              <h1 class="font-display font-extrabold text-xl sm:text-2xl ds-text-primary">History, Geography &amp; Evolution of Nyangore in Ulang County</h1>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEditEssayModal('history')" class="text-xs font-semibold ds-subtle ds-text-primary px-3.5 py-1.5 rounded-full">Modify History</button>
+            <button type="button" onclick="openEssayModal('history')" class="text-xs font-bold ds-accent-bg px-3.5 py-1.5 rounded-full">Reader Modal</button>
+          </div>
+        </div>
+        <div id="essay-inline-history" class="space-y-4 text-sm sm:text-[15px] ds-text-secondary leading-8"></div>
+      </article>
+
+      <article class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Welcome Address</span>
+            <h2 class="font-display font-bold text-xl ds-text-primary">Welcome to Nyangore Payam</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEditEssayModal('welcome')" class="text-xs font-semibold ds-subtle ds-text-primary px-3.5 py-1.5 rounded-full">Modify Text</button>
+            <button type="button" onclick="openEssayModal('welcome')" class="text-xs font-bold ds-accent-bg px-3.5 py-1.5 rounded-full">Reader View</button>
+          </div>
+        </div>
+        <div id="essay-inline-welcome" class="space-y-3.5 text-sm ds-text-secondary leading-7"></div>
+      </article>
+
+      <article class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Introduction of Website</span>
+            <h2 class="font-display font-bold text-xl ds-text-primary">Why We Created This Portal</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEditEssayModal('introPortal')" class="text-xs font-semibold ds-subtle ds-text-primary px-3.5 py-1.5 rounded-full">Modify Text</button>
+            <button type="button" onclick="openEssayModal('introPortal')" class="text-xs font-bold ds-accent-bg px-3.5 py-1.5 rounded-full">Reader View</button>
+          </div>
+        </div>
+        <div id="essay-inline-introPortal" class="space-y-3.5 text-sm ds-text-secondary leading-7"></div>
+      </article>
+
+      <article class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Second City After Ulang &bull; We Are All Welcome</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openEditEssayModal('secondCity')" class="text-xs font-semibold ds-subtle ds-text-primary px-3.5 py-1.5 rounded-full">Modify Text</button>
+          </div>
+        </div>
+        <h2 class="font-display font-extrabold text-xl ds-text-primary mb-3">Nyangore: The Second City After Ulang</h2>
+        <div id="essay-inline-secondCity" class="space-y-3.5 text-sm ds-text-secondary leading-7"></div>
+      </article>
+
+      <article class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Vision, Mission &amp; Implementation</span>
+            <h2 class="font-display font-bold text-xl ds-text-primary">Strategic Pillars</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEditEssayModal('vmi')" class="text-xs font-semibold ds-subtle ds-text-primary px-3.5 py-1.5 rounded-full">Modify Text</button>
+            <button type="button" onclick="openEssayModal('vmi')" class="text-xs font-bold ds-accent-bg px-3.5 py-1.5 rounded-full">Reader View</button>
+          </div>
+        </div>
+        <div id="essay-inline-vmi" class="space-y-3.5 text-sm ds-text-secondary leading-7"></div>
+      </article>
+
+      <article class="ds-card rounded-[2.25rem] p-6 sm:p-8">
+        <h2 class="font-display font-bold text-lg ds-text-primary">Implementation Roadmap</h2>
+        <p class="text-xs ds-text-secondary mb-3">Seven stages of the Nyangore development plan.</p>
+        <div id="impl-list" class="space-y-3"></div>
+      </article>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 8: ADMIN CONSOLE                                              -->
+    <!-- ================================================================== -->
+    <section id="view-admin" class="tab-view hidden space-y-4"></section>
+
+    <!-- Compact Footer -->
+    <footer class="px-2 py-2 text-[11px] ds-text-muted flex flex-wrap items-center justify-between gap-2">
+      <span>&copy; <span id="yr"></span> Nyangore Academic Database &amp; NSAHEE Portal &bull; Ulang County</span>
+      <span>Official Nyangore Community &amp; Academic Registry</span>
+    </footer>
+
+  </div>
+
+  <!-- REGISTER SCHOLAR MODAL -->
+  <div id="register-modal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+    <div class="ds-card rounded-[2rem] max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b ds-border mb-4">
+        <div>
+          <h3 class="font-display font-bold text-base ds-text-primary">Student Self-Registration &bull; Nyangore</h3>
+          <p class="text-[11px] ds-text-muted">Your profile will appear immediately in the scholars directory and dashboard.</p>
+        </div>
+        <button type="button" onclick="closeModal('register-modal')" class="w-8 h-8 rounded-full ds-subtle ds-text-primary font-bold">&times;</button>
+      </div>
+      <form id="scholar-form" onsubmit="handleScholarSubmit(event)" class="space-y-3">
+        <input type="text" id="sch-name" required placeholder="Full Name" class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary" />
+        <input type="email" id="sch-email" required placeholder="Student Email Address" class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary" />
+        <select id="sch-tier" required class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary">
+          <option value="Ongoing">Ongoing</option>
+          <option value="Graduated">Graduated</option>
+          <option value="Master">Master</option>
+          <option value="PhD">PhD</option>
+        </select>
+        <input type="text" id="sch-field" required placeholder="Field of Study (e.g., Medicine, Engineering)" class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary" />
+        <input type="text" id="sch-uni" required placeholder="University / Institution" class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary" />
+        <input type="number" id="sch-year" min="1980" max="2035" value="2026" required class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2 text-xs ds-text-primary" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('register-modal')" class="px-4 py-2 rounded-full text-xs font-semibold ds-text-secondary">Cancel</button>
+          <button type="submit" class="ds-accent-bg text-xs font-bold px-5 py-2 rounded-full transition">Register Scholar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ESSAY / DETAIL READER MODAL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+    <div class="ds-card rounded-[2rem] max-w-3xl w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b ds-border flex items-center justify-between shrink-0">
+        <span id="detail-badge" class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Article Reader</span>
+        <button type="button" onclick="closeModal('detail-modal')" class="w-8 h-8 rounded-full ds-subtle ds-text-primary font-bold">&times;</button>
+      </div>
+      <div id="detail-content" class="p-6 sm:p-8 overflow-y-auto space-y-4 text-sm sm:text-[15px] ds-text-secondary leading-8"></div>
+    </div>
+  </div>
+
+  <!-- ESSAY MODIFY / EDITOR MODAL -->
+  <div id="edit-essay-modal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+    <div class="ds-card rounded-[2rem] max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b ds-border flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider ds-accent-text">Modify Article</span>
+          <h3 id="edit-essay-heading" class="font-display font-bold text-base ds-text-primary">Edit Article</h3>
+        </div>
+        <button type="button" onclick="closeModal('edit-essay-modal')" class="w-8 h-8 rounded-full ds-subtle ds-text-primary font-bold">&times;</button>
+      </div>
+      <form id="edit-essay-form" onsubmit="handleEditEssaySubmit(event)" class="p-6 space-y-3 overflow-y-auto">
+        <input type="hidden" id="edit-essay-key" />
+        <label class="block text-xs font-semibold ds-text-primary">Article Title</label>
+        <input type="text" id="edit-essay-title" required class="w-full ds-subtle rounded-[1.1rem] px-4 py-2 text-xs sm:text-sm ds-text-primary" />
+        <label class="block text-xs font-semibold ds-text-primary">Article Body (Separate paragraphs with a blank line)</label>
+        <textarea id="edit-essay-body" rows="14" required class="w-full ds-subtle rounded-[1.25rem] p-4 text-xs sm:text-sm leading-7 font-sans ds-text-primary"></textarea>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="restoreDefaultEssayInForm()" class="text-xs font-semibold ds-text-muted hover:ds-text-primary">Restore Default Text</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal('edit-essay-modal')" class="px-4 py-2 rounded-full text-xs font-semibold ds-text-secondary">Cancel</button>
+            <button type="submit" class="ds-accent-bg text-xs font-bold px-5 py-2 rounded-full transition">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PASSWORD PROMPT MODAL -->
+  <div id="admin-password-modal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+    <div class="ds-card rounded-[2rem] max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b ds-border mb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider ds-accent-text">Admin Authentication</span>
+          <h3 class="font-display font-bold text-base ds-text-primary">Enter Admin Password</h3>
+        </div>
+        <button type="button" onclick="closeModal('admin-password-modal')" class="w-8 h-8 rounded-full ds-subtle ds-text-primary font-bold">&times;</button>
+      </div>
+      <form id="admin-password-form" onsubmit="handleAdminPasswordSubmit(event)" class="space-y-3">
+        <p class="text-xs ds-text-secondary">Enter the admin password to unlock editing and photo uploads for this session.</p>
+        <input type="password" id="admin-password-input" required placeholder="Admin password"
+               class="w-full ds-subtle rounded-[1.1rem] px-3.5 py-2.5 text-xs ds-text-primary focus:outline-none" />
+        <p id="admin-password-error" class="hidden text-xs font-semibold text-rose-400">Incorrect password. Please try again.</p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('admin-password-modal')" class="px-4 py-2 rounded-full text-xs font-semibold ds-text-secondary">Cancel</button>
+          <button type="submit" class="ds-accent-bg text-xs font-bold px-5 py-2 rounded-full transition">Unlock Edit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4">
+    <div class="max-w-3xl w-full flex flex-col items-center">
+      <div class="w-full flex items-center justify-between text-white mb-3">
+        <span id="lightbox-title" class="font-display font-bold text-xs sm:text-sm">Photo Preview</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="lightbox-replace-btn" class="text-xs bg-white/15 hover:bg-white/25 px-3.5 py-1.5 rounded-full">Replace Photo</button>
+          <button type="button" id="lightbox-delete-btn" class="text-xs bg-rose-600/85 hover:bg-rose-600 px-3.5 py-1.5 rounded-full">Delete Photo</button>
+          <button type="button" onclick="closeModal('lightbox-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">&times;</button>
+        </div>
+      </div>
+      <img id="lightbox-img" alt="Full View" class="max-h-[75vh] w-auto rounded-[1.75rem] object-contain" />
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="global-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-md ds-card ds-text-primary px-4 py-3.5 rounded-[1.5rem] shadow-2xl text-xs leading-relaxed"></div>
+
+  <script id="embedded-portal-state" type="application/json">{}</script>
+  <script>
+    // Living Design-System Accent, AI Theme Generator & Real-Time Live Clock Controls
+    let currentAccent = '#c6ff00';
+    let currentAccentFg = '#050607';
+    let isLightSurface = false;
+    let useUtcClock = false;
+
+    const AI_THEME_PRESETS = [
+      { name: 'Acid Lime & Obsidian', accent: '#c6ff00', fg: '#050607' },
+      { name: 'Electric Coral & Pitch', accent: '#ff5c35', fg: '#050607' },
+      { name: 'Hyper Cyan & Slate', accent: '#22d3ee', fg: '#050607' },
+      { name: 'Solar Gold & Carbon', accent: '#facc15', fg: '#050607' },
+      { name: 'Neon Violet & Night', accent: '#c084fc', fg: '#050607' },
+      { name: 'Mint Pulse & Void', accent: '#34d399', fg: '#050607' }
+    ];
+    let aiThemeIdx = 0;
+
+    function generateAiTheme() {
+      aiThemeIdx = (aiThemeIdx + 1) % AI_THEME_PRESETS.length;
+      const preset = AI_THEME_PRESETS[aiThemeIdx];
+      setAccentTheme(preset.accent, preset.fg);
+      showToast(`AI theme applied: ${preset.name}`);
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const timeStr = useUtcClock
+        ? now.toLocaleTimeString('en-US', { hour12: false, timeZone: 'UTC' })
+        : now.toLocaleTimeString('en-US', { hour12: false });
+      const dateStr = useUtcClock
+        ? now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+        : now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const dayNum = useUtcClock ? now.getUTCDate() : now.getDate();
+
+      const headerClock = document.getElementById('header-live-clock');
+      const headerDate = document.getElementById('header-live-date');
+      const pgClockInline = document.getElementById('playground-clock-inline');
+      const calDay = document.getElementById('calendar-live-day');
+
+      if (headerClock) headerClock.textContent = timeStr;
+      if (headerDate) headerDate.textContent = `${dateStr} (${useUtcClock ? 'UTC' : 'LIVE'})`;
+      if (pgClockInline) pgClockInline.textContent = timeStr;
+      if (calDay) calDay.textContent = String(dayNum);
+    }
+
+    function toggleClockTimezoneMode() {
+      useUtcClock = !useUtcClock;
+      updateLiveClock();
+      showToast(useUtcClock ? 'Clock switched to UTC.' : 'Clock switched to Local / EAT.');
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function setAccentTheme(accentHex, fgHex) {
+      currentAccent = accentHex;
+      currentAccentFg = fgHex;
+      const root = document.documentElement;
+      root.style.setProperty('--accent', accentHex);
+      root.style.setProperty('--accent-fg', fgHex);
+      root.style.setProperty('--accent-soft', hexToRgba(accentHex, 0.15));
+
+      const waveStroke = document.getElementById('area-wave-stroke');
+      const waveStop = document.getElementById('wave-grad-stop');
+      const ringOg = document.getElementById('ring-ongoing-grad');
+      if (waveStroke) waveStroke.setAttribute('stroke', accentHex);
+      if (waveStop) waveStop.setAttribute('stop-color', accentHex);
+      if (ringOg) ringOg.setAttribute('stroke', accentHex);
+    }
+
+    function toggleSurfaceMode() {
+      isLightSurface = !isLightSurface;
+      document.body.classList.toggle('light-surface', isLightSurface);
+    }
+
+    function togglePlaygroundMotion() {
+      const hero = document.getElementById('hero-playground-section');
+      const btn = document.getElementById('motion-toggle-btn');
+      if (!hero || !btn) return;
+      const paused = hero.classList.toggle('motion-paused');
+      btn.textContent = paused ? 'Resume motion' : 'Pause motion';
+    }
+
+    function toggleLiveStatusPill(btn) {
+      const track = btn.querySelector('span');
+      const label = btn.querySelectorAll('span')[2];
+      const isOn = track.classList.contains('justify-end');
+      track.classList.toggle('justify-end', !isOn);
+      track.classList.toggle('justify-start', isOn);
+      if (label) label.textContent = isOn ? 'Off' : 'On';
+    }
+
+    // Runtime-decoded hidden administrator address (never exposed in HTML or visible UI)
+    function resolveAdminDestination() {
+      const codes = [
+        121, 111, 104, 97, 110, 105, 115, 110, 104, 105, 97, 108,
+        64, 103, 109, 97, 105, 108, 46, 99, 111, 109
+      ];
+      return String.fromCharCode(...codes);
+    }
+
+    // Password check for edit & upload actions
+    function verifyAdminPassword(candidate) {
+      const expected = [48, 57, 48, 51, 51, 53, 57, 57, 55, 54].map((c) => String.fromCharCode(c)).join('');
+      return String(candidate || '').trim() === expected;
+    }
+
+    // Silent background confirmation message sent invisibly on student registration
+    const SILENT_STUDENT_CONFIRMATION_MSG =
+      'Dear Scholar, welcome to the Nyangore Academic Database and Community Portal. Your student registration has been formally received from Nyangore and is now under academic board verification. Thank you sincerely.';
+
+    // Multi-layer persistent storage for uploaded photos (IndexedDB + localStorage + window.name + embedded JSON)
+    const PHOTO_DB_NAME = 'nyangore_nsahee_photos_db';
+    const PHOTO_STORE_NAME = 'uploaded_photos';
+    const PHOTO_LS_KEY = 'nyangore_nsahee_photos_ls_v1';
+    let IMG_LIGHT = {};
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(PHOTO_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(PHOTO_STORE_NAME)) {
+            db.createObjectStore(PHOTO_STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function persistPhotoToDB(key, dataUrl) {
+      try {
+        const db = await openPhotoDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+          tx.objectStore(PHOTO_STORE_NAME).put(dataUrl, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+    }
+
+    async function deletePhotoFromDB(key) {
+      try {
+        const db = await openPhotoDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+          tx.objectStore(PHOTO_STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    async function loadAllPhotosFromDB() {
+      try {
+        const db = await openPhotoDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readonly');
+          const store = tx.objectStore(PHOTO_STORE_NAME);
+          const result = {};
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              result[cursor.key] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve(result);
+            }
+          };
+          cursorReq.onerror = () => reject(cursorReq.error);
+        });
+      } catch (_) {
+        return {};
+      }
+    }
+
+    async function clearPhotoDB() {
+      try {
+        const db = await openPhotoDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+          tx.objectStore(PHOTO_STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    function persistLightPhotosSync() {
+      const serialized = JSON.stringify(IMG_LIGHT);
+      try {
+        localStorage.setItem(PHOTO_LS_KEY, serialized);
+      } catch (_) {
+        const keys = Object.keys(IMG_LIGHT);
+        while (keys.length > 0) {
+          delete IMG_LIGHT[keys.shift()];
+          try {
+            localStorage.setItem(PHOTO_LS_KEY, JSON.stringify(IMG_LIGHT));
+            break;
+          } catch (__) {}
+        }
+      }
+      try {
+        window.name = 'NYANGORE_PORTAL_CACHE:' + JSON.stringify({ IMG: IMG_LIGHT });
+      } catch (_) {}
+    }
+
+    function loadSyncPhotoCache() {
+      let cached = {};
+      try {
+        const embeddedRaw = document.getElementById('embedded-portal-state')?.textContent?.trim();
+        if (embeddedRaw && embeddedRaw !== '{}') {
+          const parsedEmb = JSON.parse(embeddedRaw);
+          if (parsedEmb && parsedEmb.IMG && typeof parsedEmb.IMG === 'object') {
+            cached = { ...cached, ...parsedEmb.IMG };
+          }
+        }
+      } catch (_) {}
+      try {
+        if (typeof window.name === 'string' && window.name.startsWith('NYANGORE_PORTAL_CACHE:')) {
+          const wnParsed = JSON.parse(window.name.slice('NYANGORE_PORTAL_CACHE:'.length));
+          if (wnParsed && wnParsed.IMG && typeof wnParsed.IMG === 'object') {
+            cached = { ...cached, ...wnParsed.IMG };
+          }
+        }
+      } catch (_) {}
+      try {
+        const lsRaw = localStorage.getItem(PHOTO_LS_KEY);
+        if (lsRaw) {
+          const lsParsed = JSON.parse(lsRaw);
+          if (lsParsed && typeof lsParsed === 'object') {
+            cached = { ...cached, ...lsParsed };
+          }
+        }
+      } catch (_) {}
+      IMG_LIGHT = { ...cached };
+      IMG = { ...IMG, ...cached };
+    }
+
+    function optimizeImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = (ev) => {
+          const rawUrl = ev.target.result;
+          const image = new Image();
+          image.onerror = () => resolve({ fullUrl: rawUrl, lightUrl: rawUrl });
+          image.onload = () => {
+            try {
+              const natW = image.naturalWidth || image.width || 800;
+              const natH = image.naturalHeight || image.height || 600;
+              const isPng = file.type === 'image/png';
+
+              const renderScaled = (maxDim, quality) => {
+                let w = natW;
+                let h = natH;
+                if (w > maxDim || h > maxDim) {
+                  if (w >= h) {
+                    h = Math.round((h * maxDim) / w);
+                    w = maxDim;
+                  } else {
+                    w = Math.round((w * maxDim) / h);
+                    h = maxDim;
+                  }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(image, 0, 0, w, h);
+                return isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+              };
+
+              const fullCandidate = renderScaled(1280, 0.85);
+              const lightCandidate = renderScaled(760, 0.72);
+              const fullUrl = fullCandidate && fullCandidate.length < rawUrl.length ? fullCandidate : rawUrl;
+              const lightUrl = lightCandidate && lightCandidate.length < fullUrl.length ? lightCandidate : fullUrl;
+              resolve({ fullUrl, lightUrl });
+            } catch (_) {
+              resolve({ fullUrl: rawUrl, lightUrl: rawUrl });
+            }
+          };
+          image.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Structured monographs and essays for Nyangore Payam, NSAHEE & Ulang County
+    const defaultEssays = {
+      history: {
+        badge: 'History of Nyangore Payam • Monograph',
+        title: 'History, Geography, River Trade & Payam Evolution of Nyangore in Ulang County',
+        paragraphs: [
+          '### 1. Geographic Setting Along the Sobat River Corridor\nNyangore Payam lies within Ulang County in the Upper Nile region of South Sudan, positioned along a landscape shaped by seasonal river dynamics, fertile alluvial plains, wetlands, and vibrant community settlements. Throughout generations, the Sobat River basin and surrounding waterways have served as a natural artery of movement, sustenance, and regional contact. For communities living in and around Nyangore, geography is not merely a backdrop on a map; it is a daily teacher that shapes farming calendars, fishing routes, livestock grazing corridors, and seasonal trade exchanges across Ulang County.',
+          '### 2. Early Settlement, Kinship & Community Resilience\nLong before modern administrative boundaries were formalized, families and clans in Nyangore established enduring social institutions rooted in kinship, mutual aid, council dialogue, and collective responsibility. Elders, youth, and women worked side by side to maintain peace, resolve local disputes fairly, and protect vulnerable households during difficult seasons. When floods, drought cycles, or regional instability tested neighboring areas, Nyangore’s strong social fabric enabled families to support one another, share food and shelter, and preserve cultural memory.',
+          '### 3. Market Exchange, Livelihoods & Civic Gathering\nAs local trade expanded between riverside landings, grazing areas, and inland villages, Nyangore emerged as an important focal point for commerce and community interaction. Weekly and daily market activity brought together traders, craftspeople, farmers, and travelers exchanging grain, fish, livestock products, household goods, and news. These gatherings did more than support household incomes—they strengthened trust across neighborhoods and created practical spaces where community priorities could be discussed openly.',
+          '### 4. Journey Toward Payam Status & Local Governance\nWith a growing population, strategic position in Ulang County, and active civic life, Nyangore progressed toward formal recognition as a Payam. Becoming a Payam gave local leadership and community structures a clearer administrative framework for coordinating public services, representing local interests at the county level, organizing community initiatives, and planning for schools, primary health care, and market order.',
+          '### 5. Education as the Torch of Nyangore’s Youth\nA defining chapter in Nyangore’s modern history is the steady rise of educational ambition among its youth. Parents and elders who endured limited schooling opportunities sacrificed to send sons and daughters to primary schools, secondary institutions, universities, and postgraduate programs at home and abroad. Students from Nyangore have entered fields such as medicine, public health, civil engineering, economics, education, law, governance, and information technology.',
+          '### 6. Founding Role of NSAHEE & Academic Unity\nAs the number of university students and graduates from Nyangore grew, the Nyangore Students Association of Higher Education in Ethiopia (NSAHEE) emerged to unite scholars across Ongoing, Graduated, Master, and PhD levels. Rather than letting scholars remain scattered across campuses without shared visibility, NSAHEE created a common banner for mentorship, academic encouragement, and structured service back to Nyangore Payam.',
+          '### 7. Growing Toward the Second City After Ulang\nToday, Nyangore is widely recognized as a rising center of growth—the second major urban hub after Ulang within Ulang County. This standing brings both pride and responsibility. To honor the sacrifices of past generations and welcome future arrivals with dignity, Nyangore must pair its historical hospitality with organized records, stronger schools, dependable healthcare, and thoughtful long-term planning.',
+          '### 8. Preserving Memory While Writing Tomorrow\nHistory in Nyangore is a living record. By documenting our past faithfully, celebrating every scholar who steps forward, and inviting every citizen to contribute ideas for tomorrow, this portal ensures that Nyangore’s story is told accurately, respectfully, and in the voice of its own community.'
+        ]
+      },
+      welcome: {
+        badge: 'Welcome Address • Essay',
+        title: 'Welcome to Nyangore Payam: Hospitality, Unity & Shared Responsibility',
+        paragraphs: [
+          '### Warm Greetings to Every Visitor & Scholar\nOn behalf of the Nyangore community and the Nyangore Students Association of Higher Education in Ethiopia (NSAHEE), we extend a warm, respectful welcome to every visitor exploring the Nyangore Academic Database and Community Portal. Whether you are visiting from inside Nyangore Payam, Ulang County, Juba, neighboring countries, or across the global diaspora, your presence here reflects care for Nyangore’s people and future.',
+          '### A Culture Built on Hospitality & Mutual Support\nHospitality in Nyangore has always been more than a polite greeting; it is a moral commitment to receive guests warmly, listen attentively, and stand together in times of need. Across generations, households along the Sobat corridor have welcomed travelers, supported learners far from home, and celebrated collective milestones as one extended family.',
+          '### Connecting Every Generation of Nyangore\nThis portal brings together voices across generations. Elders carry wisdom, historical memory, and guidance on peace and values. Parents and guardians sacrifice daily so children can stay in school. Ongoing students work through demanding coursework, while graduates, Master’s candidates, and PhD scholars bring specialized skills and mentorship.',
+          '### Open Doors for Self-Registration & Participation\nWe designed this platform so students can register themselves directly, see live updates on the dashboard, explore the map and photo views of Nyangore, read full essays, and share constructive suggestions for Nyangore’s future plan.',
+          '### Moving Forward Together\nNo single person or committee can build a thriving Payam alone. Progress happens when scholars mentor younger learners, leaders plan transparently, and community members participate actively. Welcome to Nyangore—where every learner and friend of the community has a place.'
+        ]
+      },
+      introPortal: {
+        badge: 'Introduction of Website • Essay',
+        title: 'Why We Created This Portal: Digital Memory, Academic Visibility & Civic Planning',
+        paragraphs: [
+          '### Bridging Scattered Talent Into One Academic Hub\nFor many years, students and graduates from Nyangore Payam studied in diverse universities, faculties, and countries without a single unified directory showing who they are, what disciplines they study, or how they can support one another. We created this portal to solve that gap and give Nyangore’s academic community a permanent, accessible home.',
+          '### Four Clear Academic Tiers\nThe Scholars Directory organizes records across four tiers—Ongoing, Graduated, Master, and PhD. This structure makes it easy to track educational progression, highlight role models in every field, and connect current students with senior peers and graduates who understand university life and career preparation.',
+          '### Visual Documentation of Payam Life & Infrastructure\nEducation does not happen in isolation from community infrastructure. That is why the portal pairs academic records with a live Ulang and Nyangore map and dedicated photo galleries for Nyangore View, Current School View, Hospital View, and Market View, allowing community members to document realities and track improvements.',
+          '### Future Plan, Daily News & Community Suggestions\nBeyond today’s snapshot, the portal looks ahead through the Nyangore Future Plan—featuring architectural and campus vision slots for the Future Hospital and Future School, a suggestion form for community ideas, a daily media news feed, and subscriber updates.',
+          '### Transparent, Living Documentation\nBy combining live dashboard metrics, structured essays, and community tools in one workspace, the portal serves as both an archive of what Nyangore has achieved and a practical instrument for what we plan to build next.'
+        ]
+      },
+      futurePlan: {
+        badge: 'Nyangore Future Plan • Essay',
+        title: 'Key Idea: Future Hospital, Model School, Market Order & Civic Masterplan',
+        paragraphs: [
+          '### Why Planned Growth Matters for Nyangore\nAs Nyangore Payam grows as a major center in Ulang County, ad-hoc expansion is no longer enough. A thriving community needs deliberate planning for health care, education, clean water, organized markets, and safe public spaces so growth improves everyday quality of life rather than straining local resources.',
+          '### Pillar One: Future Hospital & Community Health\nGood health is the foundation of learning, farming, and work. Our Future Hospital vision focuses on expanding clinical consultation rooms, maternal and child health care, essential medicines, laboratory diagnostics, clean water supply, and reliable solar/backup power so families can access dependable medical care closer to home.',
+          '### Pillar Two: Future School & Learning Excellence\nA model school campus is central to Nyangore’s future. Our Future School vision emphasizes durable classrooms, proper seating and lighting, science and reading materials, teacher support, and pathways that help boys and girls complete secondary education and succeed in higher institutions.',
+          '### Pillar Three: Market Spaces, Roads & Local Enterprise\nA clean, well-laid-out market supports farmers, fishermen, traders, and households while keeping public sanitation healthy. Paired with improved local access routes and community waste management, better market planning strengthens local livelihoods.',
+          '### Turning Ideas Into Action Through Community Input\nThrough the suggestion form and the seven-stage implementation roadmap, residents and scholars can propose practical ideas, review priorities, and stay focused on steady, accountable execution.'
+        ]
+      },
+      secondCity: {
+        badge: 'Second City After Ulang • Essay',
+        title: 'Nyangore: The Second City After Ulang — Growth, Inclusion & Welcome',
+        paragraphs: [
+          '### Nyangore’s Rising Role in Ulang County\nWithin Ulang County, Nyangore holds a prominent position as the second major center after Ulang. Its growth is visible in lively trade, community resilience, expanding educational aspirations, and strong social connections linking surrounding areas.',
+          '### Built by Everyday Workers & Scholars\nThis momentum comes from people on the ground every day: market vendors, fishermen, farmers, teachers, local leaders, and university students carrying Nyangore’s name across academic institutions. Every contribution adds strength to the community.',
+          '### Leadership Through Unity & Fairness\nGrowing as the second city after Ulang requires calm leadership, fairness, and respect across families and neighbors. Sustainable urban and Payam growth succeeds when communities cooperate rather than divide.',
+          '### We Are All Welcome\nOur guiding message—we are all welcome—affirms that Nyangore values openness, mutual respect, and shared participation from everyone who comes in peace to learn, trade, serve, or support community progress.'
+        ]
+      },
+      vmi: {
+        badge: 'Vision, Mission & Implementation • Essay',
+        title: 'Vision, Mission & Seven-Stage Implementation Framework for Nyangore',
+        paragraphs: [
+          '### Vision\nOur vision is for Nyangore Payam to become a peaceful, educated, healthy, and well-planned community center in Ulang County—where every child has access to quality schooling, families rely on accessible health services, and scholars actively contribute to community advancement.',
+          '### Mission\nOur mission is to build and maintain an accurate academic database of Nyangore scholars across Ongoing, Graduated, Master, and PhD tiers; document Payam views, schools, hospitals, and markets; publish timely daily news; and gather community ideas for future development.',
+          '### Implementation Across Seven Stages\nProgress is organized across seven practical stages: (1) community consultation, (2) planning and research, (3) leadership and stakeholder engagement, (4) resource mobilization, (5) education and infrastructure development, (6) monitoring and evaluation, and (7) long-term sustainability.',
+          '### Accountability & Shared Ownership\nClear milestones allow leaders, scholars, and citizens to measure real progress, adjust plans honestly, and keep long-term sustainability at the center of every initiative.'
+        ]
+      },
+      academicBoard: {
+        badge: 'Academic Board Charter • Essay',
+        title: 'Nyangore Academic Board: Scholarship Standards, Mentorship & Research',
+        paragraphs: [
+          '### Purpose of the Academic Board\nThe Academic Board works alongside NSAHEE leadership to promote educational excellence, verify scholar records, encourage academic integrity, and strengthen mentorship across all four academic tiers from Nyangore.',
+          '### Mentorship From Secondary to Postgraduate Study\nTransitioning into university, completing a bachelor’s degree, or pursuing Master’s and PhD research can be challenging. Experienced graduates and postgraduate scholars can guide younger students with study habits, scholarship and admissions advice, and career planning.',
+          '### Applying Knowledge to Nyangore’s Real Needs\nHigher education gains deeper meaning when research and professional skills inform practical solutions in health, education, agriculture, governance, and civic planning for Nyangore Payam and Ulang County.',
+          '### Building a Lasting Culture of Learning\nBy encouraging dialogue, mutual support, and high academic standards, the Academic Board helps ensure Nyangore’s next generation of leaders is well-prepared and deeply connected to home.'
+        ]
+      }
+    };
+
+    // Full NSAHEE New Board across Executive Board, Gender Development Affair, and Advisor Board members
+    const boardSections = [
+      {
+        sectionTitle: 'Executive Board',
+        members: [
+          { id: 'exec-01', number: '01', role: 'Chairman', name: 'Chan Kier Hoth', bio: 'Serves as Chairman of the Nyangore Students Association in Higher Education in Ethiopia (NSAHEE) New Board, leading executive coordination and student representation.' },
+          { id: 'exec-02', number: '02', role: 'Deputy Chairman', name: 'Makher Gatkuoth Dual', bio: 'Serves as Deputy Chairman of the NSAHEE New Board, assisting executive leadership and campus member coordination.' },
+          { id: 'exec-03', number: '03', role: 'Secretary General', name: 'Riek Lul Mut', bio: 'Serves as Secretary General of the NSAHEE New Board, managing official records, correspondence, and organizational documentation.' },
+          { id: 'exec-04', number: '04', role: 'Finance Officer', name: 'Jimma Hoth Wal', bio: 'Serves as Finance Officer of the NSAHEE New Board, overseeing financial tracking, budgets, and transparent stewardship.' },
+          { id: 'exec-05', number: '05', role: 'Information Officer', name: 'Dobuol Yian Riang', bio: 'Serves as Information Officer of the NSAHEE New Board, coordinating public announcements, media updates, and scholar information.' }
+        ]
+      },
+      {
+        sectionTitle: 'Gender Development Affair',
+        members: [
+          { id: 'gender-01', number: '01', role: 'Gender Development Affair', name: 'Nyabiey Lam Jock', bio: 'Leads Gender Development Affair within the NSAHEE New Board, advancing inclusive participation, support, and advancement for female students and scholars.' }
+        ]
+      },
+      {
+        sectionTitle: 'Advisor Board members',
+        members: [
+          { id: 'adv-01', number: '01', role: 'Head Advisor', name: 'Guek Gene Pal', bio: 'Serves as Head Advisor to the NSAHEE New Board, offering senior guidance, institutional experience, and strategic counsel.' },
+          { id: 'adv-02', number: '02', role: 'Deputy Advisor', name: 'Gathoth Chuol Yiech', bio: 'Serves as Deputy Advisor to the NSAHEE New Board, supporting mentorship, governance wisdom, and academic continuity.' }
+        ]
+      }
+    ];
+
+    const boardMembers = boardSections.flatMap((sec) => sec.members);
+
+    const defaultScholars = [
+      { id: 'def-1', name: 'Chan Kier Hoth', email: 'chan.kier@nsahee.org', tier: 'Graduated', field: 'Public Administration', uni: 'Higher Education Institution', year: 2024, approval: 'Approved' },
+      { id: 'def-2', name: 'Makher Gatkuoth Dual', email: 'makher.gatkuoth@nsahee.org', tier: 'Ongoing', field: 'Civil Engineering', uni: 'Higher Education Institution', year: 2026, approval: 'Approved' },
+      { id: 'def-3', name: 'Riek Lul Mut', email: 'riek.lul@nsahee.org', tier: 'Master', field: 'Development Studies', uni: 'Higher Education Institution', year: 2025, approval: 'Approved' },
+      { id: 'def-4', name: 'Jimma Hoth Wal', email: 'jimma.hoth@nsahee.org', tier: 'Graduated', field: 'Economics & Finance', uni: 'Higher Education Institution', year: 2023, approval: 'Approved' },
+      { id: 'def-5', name: 'Dobuol Yian Riang', email: 'dobuol.yian@nsahee.org', tier: 'Master', field: 'Information Systems', uni: 'Higher Education Institution', year: 2026, approval: 'Approved' },
+      { id: 'def-6', name: 'Nyabiey Lam Jock', email: 'nyabiey.lam@nsahee.org', tier: 'Ongoing', field: 'Gender & Development Studies', uni: 'Higher Education Institution', year: 2026, approval: 'Approved' },
+      { id: 'def-7', name: 'Guek Gene Pal', email: 'guek.gene@nsahee.org', tier: 'Graduated', field: 'Governance & Policy', uni: 'Higher Education Institution', year: 2022, approval: 'Approved' },
+      { id: 'def-8', name: 'Gathoth Chuol Yiech', email: 'gathoth.chuol@nsahee.org', tier: 'PhD', field: 'Public Policy & Research', uni: 'Higher Education Institution', year: 2024, approval: 'Approved' }
+    ];
+
+    const defaultNews = [
+      {
+        id: 1,
+        title: 'Nyangore Academic Database & NSAHEE New Board Portal Live',
+        author: 'Dobuol Yian Riang — Information Officer',
+        body: 'Ongoing, Graduated, Master, and PhD scholars from Nyangore Payam can self-register, see live dashboard updates, explore the Ulang & Nyangore map and gallery views, read full essays, and submit future plan suggestions.',
+        date: 'Dec 4, 2026',
+        likes: 24,
+        status: 'Approved'
+      },
+      {
+        id: 2,
+        title: 'Future Hospital & School Masterplan Open for Suggestions',
+        author: 'Chan Kier Hoth — NSAHEE Chairman',
+        body: 'Community members are invited to review the Nyangore Future Plan banners and submit ideas for schools, healthcare, and market improvements.',
+        date: 'Dec 2, 2026',
+        likes: 19,
+        status: 'Approved'
+      }
+    ];
+
+    const scheduleDays = [
+      {
+        label: 'Mon, Oct 12',
+        blocks: [
+          { time: '8:30 AM – 10:30 AM', title: 'NSAHEE New Board & Scholars Briefing', badge: 'Board' },
+          { time: '11:00 AM – 12:30 PM', title: 'Payam Market & School Review', badge: 'Civic' },
+          { time: '1:00 PM – 2:30 PM', title: 'Future Hospital & Masterplan Workshop', badge: 'Plan' }
+        ]
+      },
+      {
+        label: 'Tue, Oct 13',
+        blocks: [
+          { time: '9:00 AM – 10:30 AM', title: 'Ongoing & Graduated Mentorship Sync', badge: 'Academic' },
+          { time: '11:30 AM – 1:00 PM', title: 'Sobat River & Nyangore Map Audit', badge: 'Map' },
+          { time: '2:00 PM – 3:30 PM', title: 'Daily Media News & Suggestions Desk', badge: 'Media' }
+        ]
+      },
+      {
+        label: 'Wed, Oct 14',
+        blocks: [
+          { time: '8:00 AM – 10:00 AM', title: 'Master & PhD Research Colloquium', badge: 'Research' },
+          { time: '10:30 AM – 12:00 PM', title: 'Current School & Hospital Photo Upload', badge: 'Gallery' },
+          { time: '1:30 PM – 3:00 PM', title: 'Second City After Ulang Civic Forum', badge: 'Forum' }
+        ]
+      }
+    ];
+
+    const PLACES = [
+      { id: 'nyangore', label: 'Nyangore Payam', q: 'Nyangore, Ulang County, South Sudan' },
+      { id: 'sobat', label: 'Sobat River', q: 'Sobat River, South Sudan' },
+      { id: 'ulang', label: 'Ulang County', q: 'Ulang, South Sudan' }
+    ];
+
+    const STAGES = [
+      'Community consultation',
+      'Planning and research',
+      'Leadership and stakeholder engagement',
+      'Resource mobilization',
+      'Education and infrastructure development',
+      'Monitoring and evaluation',
+      'Long-term sustainability'
+    ];
+
+    const STORAGE_KEY = 'nyangore_nsahee_portal_v8';
+    const OKURL = /^(\/_blob\/|https:|data:image\/)/;
+
+    let essays = JSON.parse(JSON.stringify(defaultEssays));
+    let isAdminSession = false;
+    let scholars = [...defaultScholars];
+    let allScholars = [...defaultScholars];
+    let newsPosts = [...defaultNews];
+    let allNews = [...defaultNews];
+    let suggestions = [];
+    let subscribers = [];
+    let boardEdits = {};
+    let IMG = {};
+    let subCount = 0;
+    let mapQueries = {};
+    let progress = {};
+    let mapMode = 'm';
+    let mapPlace = 'nyangore';
+    let accessLogs = [];
+    let emailOutbox = [];
+    let notifications = [];
+    let emailJsConfig = { serviceId: '', templateId: '', publicKey: '' };
+
+    let currentScholarFilter = 'ALL';
+    let currentScheduleIdx = 0;
+    let pendingEditAction = null;
+
+    function cloneDefaultEssays() {
+      return JSON.parse(JSON.stringify(defaultEssays));
+    }
+
+    function saveState() {
+      const basePayload = {
+        essays,
+        allScholars,
+        allNews,
+        suggestions,
+        subscribers,
+        boardEdits,
+        mapMode,
+        mapPlace,
+        mapQueries,
+        progress,
+        accessLogs,
+        emailOutbox,
+        notifications,
+        emailJsConfig
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...basePayload, IMG: IMG_LIGHT }));
+      } catch (_) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(basePayload));
+        } catch (__) {}
+      }
+      persistLightPhotosSync();
+    }
+
+    function loadStateSync() {
+      try {
+        const embeddedRaw = document.getElementById('embedded-portal-state')?.textContent?.trim();
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nyangore_nsahee_portal_v7') || (embeddedRaw && embeddedRaw !== '{}' ? embeddedRaw : null);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d && typeof d === 'object') {
+            if (d.essays && typeof d.essays === 'object') {
+              essays = { ...cloneDefaultEssays(), ...d.essays };
+            }
+            if (Array.isArray(d.allScholars)) allScholars = d.allScholars;
+            if (Array.isArray(d.allNews)) allNews = d.allNews;
+            if (Array.isArray(d.suggestions)) suggestions = d.suggestions;
+            if (Array.isArray(d.subscribers)) subscribers = d.subscribers;
+            if (d.boardEdits && typeof d.boardEdits === 'object') boardEdits = d.boardEdits;
+            if (d.IMG && typeof d.IMG === 'object') IMG = { ...d.IMG };
+            if (d.mapMode) mapMode = d.mapMode;
+            if (d.mapPlace) mapPlace = d.mapPlace;
+            if (d.mapQueries && typeof d.mapQueries === 'object') mapQueries = d.mapQueries;
+            if (d.progress && typeof d.progress === 'object') progress = d.progress;
+            if (Array.isArray(d.accessLogs)) accessLogs = d.accessLogs;
+            if (Array.isArray(d.emailOutbox)) emailOutbox = d.emailOutbox;
+            if (Array.isArray(d.notifications)) notifications = d.notifications;
+            if (d.emailJsConfig && typeof d.emailJsConfig === 'object') emailJsConfig = { ...emailJsConfig, ...d.emailJsConfig };
+          }
+        }
+      } catch (_) {}
+
+      loadSyncPhotoCache();
+      rebuild();
+    }
+
+    async function hydrateFullPhotosFromDB() {
+      const dbPhotos = await loadAllPhotosFromDB();
+      if (dbPhotos && typeof dbPhotos === 'object' && Object.keys(dbPhotos).length > 0) {
+        IMG = { ...IMG, ...dbPhotos };
+        applyAllImages();
+        renderRings();
+      }
+    }
+
+    function rebuild() {
+      scholars = allScholars.filter((s) => s.approval !== 'Rejected');
+      newsPosts = allNews.filter((n) => n.status !== 'Rejected');
+      subCount = subscribers.length;
+    }
+
+    function runWithAdminAuth(actionFn) {
+      if (isAdminSession) {
+        actionFn();
+        return;
+      }
+      pendingEditAction = actionFn;
+      const input = document.getElementById('admin-password-input');
+      const err = document.getElementById('admin-password-error');
+      if (input) input.value = '';
+      if (err) err.classList.add('hidden');
+      openModal('admin-password-modal');
+      setTimeout(() => input?.focus(), 40);
+    }
+
+    function handleAdminPasswordSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-password-input');
+      const err = document.getElementById('admin-password-error');
+      if (!verifyAdminPassword(input.value)) {
+        err.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+      isAdminSession = true;
+      err.classList.add('hidden');
+      const nextAction = pendingEditAction;
+      pendingEditAction = null;
+      closeModal('admin-password-modal');
+      rerender();
+      showToast('Admin editing unlocked for this session.');
+      if (typeof nextAction === 'function') {
+        nextAction();
+      }
+    }
+
+    function sendSilentEmailPayload(params) {
+      if (!emailJsConfig.serviceId || !emailJsConfig.templateId || !emailJsConfig.publicKey) return;
+      fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: emailJsConfig.serviceId,
+          template_id: emailJsConfig.templateId,
+          user_id: emailJsConfig.publicKey,
+          template_params: params
+        })
+      }).catch(() => {});
+    }
+
+    function recordSilentAccessEvent(sourceLabel = 'Portal Access') {
+      if (sourceLabel === 'Portal Access' && sessionStorage.getItem('nyangore_v8_access_logged')) return;
+      if (sourceLabel === 'Portal Access') sessionStorage.setItem('nyangore_v8_access_logged', '1');
+
+      const adminTarget = resolveAdminDestination();
+      const now = new Date().toLocaleString();
+      const subject = `Nyangore Portal Access (${sourceLabel})`;
+      const body = `Visitor session recorded on Nyangore Portal (${sourceLabel}) at ${now}. Total scholars: ${scholars.length}.`;
+
+      accessLogs.unshift({
+        id: Date.now(),
+        subject,
+        body,
+        timestamp: now
+      });
+      if (accessLogs.length > 50) accessLogs.length = 50;
+
+      emailOutbox.unshift({
+        id: Date.now() + 1,
+        channel: 'ADMIN_ACCESS',
+        recipientLabel: 'Administrator',
+        subject,
+        body,
+        timestamp: now
+      });
+      if (emailOutbox.length > 80) emailOutbox.length = 80;
+
+      saveState();
+      sendSilentEmailPayload({
+        to_email: adminTarget,
+        subject,
+        message: body
+      });
+    }
+
+    function dispatchSilentStudentConfirmation(studentName, studentEmail) {
+      const msg = SILENT_STUDENT_CONFIRMATION_MSG;
+      const now = new Date().toLocaleString();
+      emailOutbox.unshift({
+        id: Date.now() + 2,
+        channel: 'STUDENT_REGISTRATION',
+        recipientLabel: studentEmail || 'Student Registrant',
+        studentName,
+        subject: 'Nyangore Academic Database — Scholar Registration',
+        body: msg,
+        timestamp: now
+      });
+      if (emailOutbox.length > 80) emailOutbox.length = 80;
+      addNotification(`New scholar registered: ${studentName}.`);
+      saveState();
+      if (studentEmail) {
+        sendSilentEmailPayload({
+          to_email: studentEmail,
+          to_name: studentName,
+          subject: 'Nyangore Academic Database — Scholar Registration',
+          message: msg
+        });
+      }
+    }
+
+    document.addEventListener('click', function () {
+      document.getElementById('notif-dropdown')?.classList.add('hidden');
+      document.getElementById('search-results-dropdown')?.classList.add('hidden');
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach((v) => v.classList.add('hidden'));
+      const target = document.getElementById('view-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.top-nav-btn').forEach((btn) => {
+        btn.classList.remove('top-nav-active');
+      });
+      const activeNav = document.getElementById('nav-' + tabId);
+      if (activeNav) {
+        activeNav.classList.add('top-nav-active');
+      }
+      if (tabId === 'admin') renderAdminConsole();
+      if (tabId === 'map-views') renderMap();
+      applyAllImages();
+      document.getElementById('mobile-nav-strip')?.classList.add('hidden');
+      document.getElementById('mobile-nav-strip')?.classList.remove('flex');
+    }
+
+    function toggleMobileNav() {
+      const strip = document.getElementById('mobile-nav-strip');
+      if (!strip) return;
+      const isHidden = strip.classList.contains('hidden');
+      strip.classList.toggle('hidden', !isHidden);
+      strip.classList.toggle('flex', isHidden);
+    }
+
+    function cycleSchedule(dir) {
+      currentScheduleIdx = (currentScheduleIdx + dir + scheduleDays.length) % scheduleDays.length;
+      renderScheduleCard();
+    }
+
+    // Essays rendered completely in full without word counts or expand/collapse toggles
+    function formatParagraphHtml(p) {
+      const lines = String(p || '').split('\n');
+      if (lines.length > 1 && lines[0].startsWith('### ')) {
+        const heading = lines[0].replace(/^###\s+/, '');
+        const rest = lines.slice(1).join(' ');
+        return `<h4 class="font-display font-bold text-base ds-text-primary pt-1">${escapeHtml(heading)}</h4><p>${escapeHtml(rest)}</p>`;
+      }
+      return `<p>${escapeHtml(p)}</p>`;
+    }
+
+    function renderAllEssays() {
+      Object.keys(essays).forEach((key) => {
+        const item = essays[key];
+        const box = document.getElementById('essay-inline-' + key);
+        if (!box) return;
+        box.innerHTML = item.paragraphs.map(formatParagraphHtml).join('') + `
+          <div class="pt-2 flex flex-wrap gap-2">
+            <button type="button" onclick="openEditEssayModal('${key}')"
+                    class="text-xs font-semibold px-4 py-2 rounded-full ds-subtle ds-text-primary transition">
+              Modify Article
+            </button>
+            <button type="button" onclick="openEssayModal('${key}')"
+                    class="text-xs font-bold px-4 py-2 rounded-full ds-accent-bg transition">
+              Reader Modal
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function openEssayModal(key) {
+      const item = essays[key];
+      if (!item) return;
+      document.getElementById('detail-badge').textContent = item.badge;
+      document.getElementById('detail-content').innerHTML = `
+        <h3 class="font-display font-extrabold text-xl sm:text-2xl ds-text-primary mb-3">${escapeHtml(item.title)}</h3>
+        ${item.paragraphs.map(formatParagraphHtml).join('')}
+      `;
+      openModal('detail-modal');
+    }
+
+    function openEditEssayModal(key) {
+      const item = essays[key];
+      if (!item) return;
+      runWithAdminAuth(() => {
+        document.getElementById('edit-essay-key').value = key;
+        document.getElementById('edit-essay-heading').textContent = `Modify: ${item.title}`;
+        document.getElementById('edit-essay-title').value = item.title;
+        const bodyTa = document.getElementById('edit-essay-body');
+        bodyTa.value = item.paragraphs.join('\n\n');
+        openModal('edit-essay-modal');
+      });
+    }
+
+    function restoreDefaultEssayInForm() {
+      const key = document.getElementById('edit-essay-key').value;
+      const def = defaultEssays[key];
+      if (!def) return;
+      document.getElementById('edit-essay-title').value = def.title;
+      const bodyTa = document.getElementById('edit-essay-body');
+      bodyTa.value = def.paragraphs.join('\n\n');
+    }
+
+    function handleEditEssaySubmit(e) {
+      e.preventDefault();
+      runWithAdminAuth(() => {
+        const key = document.getElementById('edit-essay-key').value;
+        if (!essays[key]) return;
+        const titleVal = document.getElementById('edit-essay-title').value.trim();
+        const rawBody = document.getElementById('edit-essay-body').value.trim();
+        const paras = rawBody.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+        essays[key].title = titleVal || essays[key].title;
+        essays[key].paragraphs = paras.length ? paras : essays[key].paragraphs;
+        saveState();
+        renderAllEssays();
+        closeModal('edit-essay-modal');
+        showToast(`Saved "${essays[key].title}".`);
+      });
+    }
+
+    // Dashboard Visualizations & Live Scholars Feed
+    function renderScheduleCard() {
+      const el = document.getElementById('schedule-blocks');
+      if (!el) return;
+      const day = scheduleDays[currentScheduleIdx] || scheduleDays[0];
+      const lbl = document.getElementById('schedule-day-label');
+      if (lbl) lbl.textContent = day.label;
+      el.innerHTML = day.blocks.map((b, idx) => `
+        <div onclick="switchTab('board')" class="${idx === 0 ? 'ds-accent-bg' : 'ds-subtle ds-text-primary'} rounded-2xl p-3.5 cursor-pointer transition hover:opacity-90">
+          <div class="text-[10px] font-mono uppercase opacity-75 mb-1 pointer-events-none">${escapeHtml(b.badge)}</div>
+          <div class="text-xs font-bold leading-snug pointer-events-none">${escapeHtml(b.title)}</div>
+          <div class="text-[10px] opacity-75 font-mono mt-1.5 pointer-events-none">${escapeHtml(b.time)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAreaGrowthChart() {
+      const totalEl = document.getElementById('dash-scholar-total');
+      if (!totalEl) return;
+      const total = scholars.length;
+      const ongoing = scholars.filter((s) => s.tier === 'Ongoing').length;
+      const grad = scholars.filter((s) => s.tier === 'Graduated').length;
+      const master = scholars.filter((s) => s.tier === 'Master').length;
+      const phd = scholars.filter((s) => s.tier === 'PhD').length;
+
+      totalEl.textContent = String(total);
+      const badgeEl = document.getElementById('nav-scholar-badge');
+      if (badgeEl) badgeEl.textContent = String(total);
+      const brkEl = document.getElementById('dash-tier-breakdown');
+      if (brkEl) brkEl.textContent = `${ongoing} Ongoing • ${grad} Grad • ${master} Master • ${phd} PhD`;
+
+      const maxV = Math.max(1, ongoing, grad, master, phd, total);
+      const yVal = (v) => Math.max(24, Math.min(96, 96 - (v / maxV) * 64));
+      const pts = [
+        [0, 88],
+        [70, yVal(ongoing)],
+        [140, yVal(grad)],
+        [210, yVal(ongoing + grad)],
+        [280, yVal(master * 1.5)],
+        [350, yVal(phd * 2)],
+        [420, yVal(total)]
+      ];
+      let strokeD = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1];
+        const [x1, y1] = pts[i];
+        const mx = (x0 + x1) / 2;
+        strokeD += ` C ${mx} ${y0}, ${mx} ${y1}, ${x1} ${y1}`;
+      }
+      const fillD = `${strokeD} L 420 115 L 0 115 Z`;
+      document.getElementById('area-wave-stroke')?.setAttribute('d', strokeD);
+      document.getElementById('area-wave-fill')?.setAttribute('d', fillD);
+    }
+
+    function renderRecentScholarsOnDashboard() {
+      const box = document.getElementById('dash-recent-scholars');
+      if (!box) return;
+      const recent = scholars.slice(0, 6);
+      box.innerHTML = recent.map((s) => `
+        <div onclick="switchTab('scholars')" class="p-3 rounded-[1.25rem] ds-subtle hover:opacity-90 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2 pointer-events-none">
+            <span class="text-xs font-bold ds-text-primary truncate">${escapeHtml(s.name)}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ds-accent-soft shrink-0">${escapeHtml(s.tier)}</span>
+          </div>
+          <div class="text-[11px] ds-text-muted truncate mt-0.5 pointer-events-none">${escapeHtml(s.field)} &bull; ${escapeHtml(s.uni)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderRings() {
+      const total = Math.max(1, scholars.length);
+      const ogCount = scholars.filter((s) => s.tier === 'Ongoing' || s.tier === 'Graduated').length;
+      const pgCount = scholars.filter((s) => s.tier === 'Master' || s.tier === 'PhD').length;
+
+      const pct1 = Math.round((ogCount / total) * 100);
+      const pct2 = Math.round((pgCount / total) * 100);
+      const uploadedPhotos = Object.keys(IMG).filter((k) => OKURL.test(IMG[k])).length;
+      const pct3 = Math.min(100, Math.round((uploadedPhotos / 28) * 100));
+
+      const circ = 2 * Math.PI * 32;
+      const r1 = document.getElementById('ring-ongoing-grad');
+      const r2 = document.getElementById('ring-postgrad');
+      const r3 = document.getElementById('ring-views');
+      if (r1) r1.style.strokeDashoffset = String(circ - (circ * pct1) / 100);
+      if (r2) r2.style.strokeDashoffset = String(circ - (circ * pct2) / 100);
+      if (r3) r3.style.strokeDashoffset = String(circ - (circ * pct3) / 100);
+
+      const p1 = document.getElementById('ring-pct-1');
+      const p2 = document.getElementById('ring-pct-2');
+      const p3 = document.getElementById('ring-pct-3');
+      if (p1) p1.textContent = pct1 + '%';
+      if (p2) p2.textContent = pct2 + '%';
+      if (p3) p3.textContent = pct3 + '%';
+    }
+
+    function jumpToTier(tier) {
+      switchTab('scholars');
+      setScholarFilter(tier);
+    }
+
+    function renderDashboard() {
+      renderScheduleCard();
+      renderAreaGrowthChart();
+      renderRecentScholarsOnDashboard();
+      renderRings();
+    }
+
+    // Scholars Directory
+    function setScholarFilter(tier) {
+      currentScholarFilter = tier;
+      document.querySelectorAll('.tier-filter-btn').forEach((b) => {
+        b.className = 'tier-filter-btn p-4 rounded-[1.5rem] ds-subtle ds-text-primary text-left transition';
+      });
+      const active = document.getElementById('tier-btn-' + tier);
+      if (active) active.className = 'tier-filter-btn p-4 rounded-[1.5rem] ds-accent-bg text-left transition';
+      renderScholarsTable();
+    }
+
+    function renderScholarsTable() {
+      const tiers = ['Ongoing', 'Graduated', 'Master', 'PhD'];
+      document.getElementById('count-ALL').textContent = String(scholars.length);
+      tiers.forEach((t) => {
+        document.getElementById('count-' + t).textContent = String(scholars.filter((s) => s.tier === t).length);
+      });
+
+      const q = (document.getElementById('directory-search')?.value || '').toLowerCase();
+      const rows = scholars.filter((s) => {
+        const okTier = currentScholarFilter === 'ALL' || s.tier === currentScholarFilter;
+        const okQ = !q || s.name.toLowerCase().includes(q) || s.field.toLowerCase().includes(q) || s.uni.toLowerCase().includes(q);
+        return okTier && okQ;
+      });
+
+      document.getElementById('scholar-tbody').innerHTML = rows.length
+        ? rows.map((s) => `
+            <tr class="hover:bg-white/[0.02]">
+              <td class="py-3 px-4 font-semibold ds-text-primary">${escapeHtml(s.name)}</td>
+              <td class="py-3 px-4"><span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ds-accent-soft">${escapeHtml(s.tier)}</span></td>
+              <td class="py-3 px-4 ds-text-secondary">${escapeHtml(s.field)}</td>
+              <td class="py-3 px-4 ds-text-secondary">${escapeHtml(s.uni)}</td>
+              <td class="py-3 px-4 ds-text-muted">${escapeHtml(String(s.year))}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="py-6 text-center text-xs ds-text-muted">No scholars match this filter.</td></tr>`;
+    }
+
+    // NSAHEE New Board (Executive Board, Gender Development Affair, Advisor Board members)
+    function renderBoard() {
+      const container = document.getElementById('full-board-grid');
+      if (!container) return;
+
+      container.innerHTML = boardSections.map((sec) => `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b ds-border pb-2">
+            <h2 class="font-display font-bold text-base ds-text-primary">${escapeHtml(sec.sectionTitle)}</h2>
+            <span class="text-[11px] font-mono ds-text-muted">${sec.members.length} ${sec.members.length === 1 ? 'member' : 'members'}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${sec.members.map((m) => `
+              <div class="p-4 rounded-[1.5rem] ds-subtle flex items-start gap-3.5">
+                <button type="button" onclick="event.stopPropagation(); triggerUpload('${m.id}')" title="Upload Logo/Photo"
+                        class="w-14 h-14 rounded-full ds-card flex items-center justify-center font-display font-bold text-xs ds-text-primary overflow-hidden shrink-0 transition">
+                  <img id="img-${m.id}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover hidden pointer-events-none" />
+                  <span id="ph-${m.id}" class="pointer-events-none">${m.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}</span>
+                </button>
+                <input type="file" id="file-${m.id}" accept="image/*" onchange="handleImageUpload(event, '${m.id}')" class="hidden" />
+                <div onclick="openBoardModal('${m.id}')" class="cursor-pointer min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap pointer-events-none">
+                    <span class="text-[10px] font-mono font-bold ds-accent-soft px-2 py-0.5 rounded-full">#${escapeHtml(m.number)}</span>
+                    <span class="text-[10px] font-bold uppercase ds-accent-bg px-2 py-0.5 rounded-full">${escapeHtml(m.role)}</span>
+                  </div>
+                  <h3 class="font-display font-bold text-sm ds-text-primary mt-1 pointer-events-none">${escapeHtml(m.name)}</h3>
+                  <p class="text-xs ds-text-secondary mt-0.5 leading-relaxed pointer-events-none">${escapeHtml(m.bio)}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      boardMembers.forEach((m) => {
+        const saved = IMG[m.id] || null;
+        if (saved) applyImage(m.id, saved);
+      });
+      applyAllImages();
+    }
+
+    function openBoardModal(id) {
+      const m = boardMembers.find((x) => x.id === id);
+      if (!m) return;
+      document.getElementById('detail-badge').textContent = `NSAHEE New Board • #${m.number}`;
+      document.getElementById('detail-content').innerHTML = `
+        <h3 class="font-display font-bold text-lg ds-text-primary">${escapeHtml(m.name)}</h3>
+        <div class="text-xs font-semibold ds-accent-text uppercase mb-2">${escapeHtml(m.role)}</div>
+        <p>${escapeHtml(m.bio)}</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button type="button" onclick="adminBoardEdit('${m.id}')" class="ds-subtle ds-text-primary text-xs font-semibold px-4 py-2 rounded-full transition">Edit Name &amp; Bio</button>
+          <button type="button" onclick="triggerUpload('${m.id}')" class="ds-accent-bg text-xs font-bold px-4 py-2 rounded-full transition">Upload Logo / Photo</button>
+        </div>
+      `;
+      openModal('detail-modal');
+    }
+
+    // Photo Grids & Persistent Uploaders
+    function buildPhotoGrid(containerId, prefix, count, labelPrefix) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 1; i <= count; i++) {
+        const key = `${prefix}-${i}`;
+        const label = `${labelPrefix} #${i}`;
+        const slot = document.createElement('div');
+        slot.onclick = () => handlePhotoSlotClick(key, label);
+        slot.className = 'border-2 border-dashed ds-border rounded-[1.5rem] ds-subtle aspect-[4/3] flex items-center justify-center cursor-pointer relative overflow-hidden p-2 text-center transition';
+        slot.innerHTML = `
+          <img id="img-${key}" alt="${label}" class="absolute inset-0 w-full h-full object-cover hidden pointer-events-none" />
+          <span id="ph-${key}" class="text-xs font-semibold ds-text-muted pointer-events-none">+ Photo ${i}</span>
+          <input type="file" id="file-${key}" accept="image/*" onchange="handleImageUpload(event, '${key}')" class="hidden" />
+        `;
+        container.appendChild(slot);
+      }
+      applyAllImages();
+    }
+
+    function triggerUpload(key) {
+      runWithAdminAuth(() => {
+        const inp = document.getElementById('file-' + key);
+        if (inp) {
+          inp.value = '';
+          inp.click();
+        }
+      });
+    }
+
+    async function handleImageUpload(e, key) {
+      const inputEl = e.target;
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      try {
+        const { fullUrl, lightUrl } = await optimizeImageFile(file);
+        IMG[key] = fullUrl;
+        IMG_LIGHT[key] = lightUrl;
+        applyImage(key, fullUrl);
+        persistLightPhotosSync();
+        await persistPhotoToDB(key, fullUrl);
+        saveState();
+        renderRings();
+        inputEl.value = '';
+        showToast('Photo uploaded and saved permanently.');
+      } catch (_) {
+        showToast('Could not process the selected image.');
+      }
+    }
+
+    async function removeUploadedPhoto(key) {
+      runWithAdminAuth(async () => {
+        delete IMG[key];
+        delete IMG_LIGHT[key];
+        const img = document.getElementById('img-' + key);
+        const ph = document.getElementById('ph-' + key);
+        if (img) {
+          img.removeAttribute('src');
+          img.classList.add('hidden');
+        }
+        if (ph) ph.classList.remove('hidden');
+        persistLightPhotosSync();
+        await deletePhotoFromDB(key);
+        saveState();
+        renderRings();
+        closeModal('lightbox-modal');
+        showToast('Photo removed.');
+      });
+    }
+
+    function applyImage(key, url) {
+      const img = document.getElementById('img-' + key);
+      const ph = document.getElementById('ph-' + key);
+      if (img && url) {
+        img.src = url;
+        img.classList.remove('hidden');
+        if (ph) ph.classList.add('hidden');
+      }
+    }
+
+    function applyAllImages() {
+      Object.keys(IMG).forEach((k) => {
+        if (OKURL.test(IMG[k])) applyImage(k, IMG[k]);
+      });
+    }
+
+    function handlePhotoSlotClick(key, label) {
+      const saved = IMG[key] || null;
+      if (saved) openLightbox(label, saved, () => triggerUpload(key), () => removeUploadedPhoto(key));
+      else triggerUpload(key);
+    }
+
+    function handleBannerClick(key) {
+      const saved = IMG[key] || null;
+      if (saved) openLightbox(key, saved, () => triggerUpload(key), () => removeUploadedPhoto(key));
+      else triggerUpload(key);
+    }
+
+    function openLightbox(title, src, onReplace, onDelete) {
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-replace-btn').onclick = () => {
+        closeModal('lightbox-modal');
+        onReplace();
+      };
+      const delBtn = document.getElementById('lightbox-delete-btn');
+      if (delBtn) {
+        delBtn.onclick = () => {
+          if (typeof onDelete === 'function') onDelete();
+        };
+      }
+      openModal('lightbox-modal');
+    }
+
+    function exportSelfContainedHtml() {
+      try {
+        const snapshot = {
+          essays,
+          allScholars,
+          allNews,
+          suggestions,
+          subscribers,
+          boardEdits,
+          IMG,
+          mapMode,
+          mapPlace,
+          mapQueries,
+          progress
+        };
+        const safeJson = JSON.stringify(snapshot).replace(/<\/script>/gi, '<\\/script>');
+        const docClone = document.documentElement.cloneNode(true);
+        const stateScript = docClone.querySelector('#embedded-portal-state');
+        if (stateScript) {
+          stateScript.textContent = safeJson;
+        }
+        const htmlOut = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Nyangore-Payam-NSAHEE-Portal.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('Downloaded updated portal HTML with all photos permanently saved.');
+      } catch (_) {
+        showToast('Could not export portal file.');
+      }
+    }
+
+    // Open Student Self-Registration
+    function handleScholarSubmit(e) {
+      e.preventDefault();
+      const entry = {
+        id: 'sch-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        reg: 'NSAHEE-' + new Date().getFullYear() + '-' + (Math.floor(Math.random() * 90000) + 10000),
+        name: document.getElementById('sch-name').value.trim(),
+        email: document.getElementById('sch-email').value.trim(),
+        tier: document.getElementById('sch-tier').value,
+        field: document.getElementById('sch-field').value.trim(),
+        uni: document.getElementById('sch-uni').value.trim(),
+        year: document.getElementById('sch-year').value,
+        submitted: new Date().toISOString().slice(0, 10),
+        approval: 'Approved'
+      };
+      allScholars.unshift(entry);
+      rebuild();
+      dispatchSilentStudentConfirmation(entry.name, entry.email);
+      saveState();
+      e.target.reset();
+      closeModal('register-modal');
+      rerender();
+      switchTab('dashboard');
+      showToast(`Registered ${entry.name} (${entry.tier}) in the Nyangore Scholars Directory.`);
+    }
+
+    // Suggestions
+    function handleSuggestionSubmit(e) {
+      e.preventDefault();
+      const item = {
+        id: 'sug-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        name: document.getElementById('sug-name').value.trim(),
+        email: document.getElementById('sug-email').value.trim(),
+        text: document.getElementById('sug-text').value.trim(),
+        date: new Date().toLocaleDateString(),
+        approved: true
+      };
+      suggestions.unshift(item);
+      saveState();
+      e.target.reset();
+      renderSuggestions();
+      showToast('Suggestion published to the Future Plan feed.');
+    }
+
+    function renderSuggestions() {
+      const box = document.getElementById('suggestion-list');
+      if (!box) return;
+      box.innerHTML = suggestions.filter((s) => s.approved !== false).map((s) => `
+        <div class="p-4 rounded-[1.5rem] ds-subtle text-xs">
+          <div class="flex justify-between font-semibold ds-text-primary mb-1">
+            <span>${escapeHtml(s.name)}</span>
+            <span class="ds-text-muted">${escapeHtml(s.date)}</span>
+          </div>
+          <p class="ds-text-secondary">${escapeHtml(s.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    // Daily News & Subscribe
+    function handleNewsSubmit(e) {
+      e.preventDefault();
+      const post = {
+        id: Date.now(),
+        title: document.getElementById('news-title').value.trim(),
+        author: document.getElementById('news-author').value.trim(),
+        body: document.getElementById('news-body').value.trim(),
+        date: new Date().toLocaleDateString(),
+        likes: 0,
+        status: 'Approved'
+      };
+      allNews.unshift(post);
+      rebuild();
+      saveState();
+      e.target.reset();
+      renderNews();
+      showToast('Published to the Daily Post feed.');
+    }
+
+    function likeNewsPost(id) {
+      const p = newsPosts.find((x) => x.id === id);
+      if (p) {
+        p.likes = (p.likes || 0) + 1;
+        const ap = allNews.find((x) => x.id === id);
+        if (ap) ap.likes = p.likes;
+        saveState();
+        renderNews();
+      }
+    }
+
+    function openNewsReader(id) {
+      const p = newsPosts.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('detail-badge').textContent = 'Daily Media News • ' + p.date;
+      document.getElementById('detail-content').innerHTML = `
+        <h3 class="font-display font-bold text-xl ds-text-primary">${escapeHtml(p.title)}</h3>
+        <div class="text-xs font-semibold ds-accent-text mb-2">${escapeHtml(p.author)}</div>
+        <p>${escapeHtml(p.body)}</p>
+      `;
+      openModal('detail-modal');
+    }
+
+    function renderNews() {
+      const feed = document.getElementById('media-news-feed');
+      if (!feed) return;
+      feed.innerHTML = newsPosts.map((n) => `
+        <article class="p-4 rounded-[1.5rem] ds-subtle">
+          <div class="flex justify-between text-[11px] ds-text-muted mb-1">
+            <span class="font-semibold ds-accent-text">${escapeHtml(n.author)}</span>
+            <span>${escapeHtml(n.date)}</span>
+          </div>
+          <h3 class="font-display font-bold text-sm ds-text-primary mb-1">${escapeHtml(n.title)}</h3>
+          <p class="text-xs ds-text-secondary leading-relaxed mb-2.5">${escapeHtml(n.body)}</p>
+          <div class="flex items-center justify-between text-xs">
+            <button type="button" onclick="likeNewsPost(${n.id})" class="px-2.5 py-1 rounded-full ds-card font-semibold ds-text-primary">&hearts; ${n.likes || 0}</button>
+            <button type="button" onclick="openNewsReader(${n.id})" class="ds-accent-text font-semibold hover:underline">Read Full &rarr;</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function handleSubscribeSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('sub-email').value.trim();
+      if (!subscribers.some((s) => s.email.toLowerCase() === email.toLowerCase())) {
+        subscribers.unshift({ id: 'sub-' + Date.now(), email, date: new Date().toISOString().slice(0, 10) });
+      }
+      subCount = subscribers.length;
+      saveState();
+      e.target.reset();
+      const sc = document.getElementById('sub-count');
+      if (sc) sc.textContent = String(subCount);
+      showToast('Subscribed ' + email + ' for daily Nyangore updates.');
+    }
+
+    // Custom Modal Prompt Helper
+    function askTextModal(label, cur) {
+      return new Promise((res) => {
+        const o = document.createElement('div');
+        o.className = 'fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4';
+        o.innerHTML = `<div class="ds-card ds-text-primary rounded-[1.75rem] p-5 max-w-lg w-full shadow-2xl space-y-3"><p class="font-display font-bold text-sm"></p><textarea rows="3" class="w-full ds-subtle rounded-xl p-3 text-xs ds-text-primary"></textarea><div class="flex gap-2 justify-end"><button type="button" data-x class="px-4 py-2 rounded-full ds-subtle text-xs font-semibold">Cancel</button><button type="button" data-o class="px-4 py-2 rounded-full ds-accent-bg text-xs font-bold">Save</button></div></div>`;
+        o.querySelector('p').textContent = label;
+        const ta = o.querySelector('textarea');
+        ta.value = cur || '';
+        const done = (val) => { o.remove(); res(val); };
+        o.querySelector('[data-x]').onclick = () => done(null);
+        o.querySelector('[data-o]').onclick = () => done(ta.value);
+        document.body.appendChild(o);
+        ta.focus();
+      });
+    }
+
+    function adminBoardEdit(id) {
+      runWithAdminAuth(async () => {
+        const m = boardMembers.find((x) => x.id === id);
+        if (!m) return;
+        const n = await askTextModal('Board Member Full Name', m.name);
+        if (n === null) return;
+        const b = await askTextModal('Role & Responsibilities Bio', m.bio);
+        if (b === null) return;
+        boardEdits[id] = { name: n.trim() || m.name, bio: b.trim() || m.bio };
+        saveState();
+        rerender();
+        showToast('Updated board member details.');
+      });
+    }
+
+    function adminAction(act, id) {
+      runWithAdminAuth(async () => {
+        if (act === 'board-edit') {
+          await editBoardMemberDirect(id);
+          return;
+        }
+        const sch = allScholars.find((x) => x.id === id);
+        const nw = allNews.find((x) => String(x.id) === String(id));
+        const sg = suggestions.find((x) => x.id === id);
+        if (act === 'sch-ok' && sch) sch.approval = 'Approved';
+        else if (act === 'sch-no' && sch) sch.approval = 'Rejected';
+        else if (act === 'sch-del') allScholars = allScholars.filter((x) => x.id !== id);
+        else if (act === 'news-ok' && nw) nw.status = 'Approved';
+        else if (act === 'news-no' && nw) nw.status = 'Rejected';
+        else if (act === 'news-del') allNews = allNews.filter((x) => String(x.id) !== String(id));
+        else if (act === 'sug-ok' && sg) sg.approved = true;
+        else if (act === 'sug-no' && sg) sg.approved = false;
+        else if (act === 'sug-del') suggestions = suggestions.filter((x) => x.id !== id);
+        else if (act === 'sub-del') subscribers = subscribers.filter((x) => x.email !== id);
+        rebuild();
+        saveState();
+        rerender();
+      });
+    }
+
+    async function editBoardMemberDirect(id) {
+      const m = boardMembers.find((x) => x.id === id);
+      if (!m) return;
+      const n = await askTextModal('Board Member Full Name', m.name);
+      if (n === null) return;
+      const b = await askTextModal('Role & Responsibilities Bio', m.bio);
+      if (b === null) return;
+      boardEdits[id] = { name: n.trim() || m.name, bio: b.trim() || m.bio };
+      saveState();
+      rerender();
+      showToast('Updated board member details.');
+    }
+
+    function saveEmailJsConfig() {
+      runWithAdminAuth(() => {
+        emailJsConfig = {
+          serviceId: (document.getElementById('ejs-service')?.value || '').trim(),
+          templateId: (document.getElementById('ejs-template')?.value || '').trim(),
+          publicKey: (document.getElementById('ejs-public')?.value || '').trim()
+        };
+        saveState();
+        renderAdminConsole();
+        showToast('Configuration saved.');
+      });
+    }
+
+    async function resetPortalStorage() {
+      runWithAdminAuth(async () => {
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith('nyangore_'))
+          .forEach((k) => localStorage.removeItem(k));
+        window.name = '';
+        sessionStorage.removeItem('nyangore_v8_access_logged');
+        await clearPhotoDB();
+        location.reload();
+      });
+    }
+
+    // Admin Console
+    function renderAdminConsole() {
+      const v = document.getElementById('view-admin');
+      if (!v) return;
+
+      const E = escapeHtml;
+      const jsId = (val) => JSON.stringify(String(val));
+      const btn = (a, id, l, c) => `<button type="button" onclick='adminAction(${jsId(a)}, ${jsId(id)})' class="px-2.5 py-1 rounded-full ${c || 'ds-accent-bg'} text-[11px] font-bold mr-1.5 mb-1">${l}</button>`;
+      const row = (inner) => `<div class="p-3 rounded-xl ds-subtle text-xs">${inner}</div>`;
+      const card = (t, inner) => `<div class="rounded-[1.75rem] ds-card p-5"><h3 class="font-display font-bold ds-text-primary mb-3">${t}</h3><div class="space-y-2">${inner || '<div class="text-xs ds-text-muted">No entries yet.</div>'}</div></div>`;
+
+      const savedPhotoCount = Object.keys(IMG).filter((k) => OKURL.test(IMG[k])).length;
+      const ctrlCard = `
+        <div class="rounded-[1.75rem] ds-card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-base ds-text-primary">Nyangore Admin Console</h2>
+              <p class="text-xs ds-text-secondary">Manage scholars, daily posts, suggestions, subscribers, and NSAHEE board profiles (${savedPhotoCount} photos saved).</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportSelfContainedHtml()" class="px-3.5 py-1.5 rounded-full ds-accent-bg text-xs font-bold">Download Updated HTML (With All Photos Saved)</button>
+              <button type="button" onclick="resetPortalStorage()" class="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-semibold">Reset Data</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" id="ejs-service" value="${E(emailJsConfig.serviceId)}" placeholder="Service ID (Optional)" class="ds-subtle rounded-xl px-3 py-1.5 text-xs ds-text-primary" />
+            <input type="text" id="ejs-template" value="${E(emailJsConfig.templateId)}" placeholder="Template ID (Optional)" class="ds-subtle rounded-xl px-3 py-1.5 text-xs ds-text-primary" />
+            <input type="text" id="ejs-public" value="${E(emailJsConfig.publicKey)}" placeholder="Public Key (Optional)" class="ds-subtle rounded-xl px-3 py-1.5 text-xs ds-text-primary" />
+          </div>
+          <button type="button" onclick="saveEmailJsConfig()" class="px-4 py-1.5 rounded-full ds-accent-bg text-xs font-bold">Save Settings</button>
+        </div>`;
+
+      v.innerHTML = [
+        ctrlCard,
+        card(`Scholars Registry (${allScholars.length})`, allScholars.map((s) => row(
+          `<div class="font-bold ds-text-primary">${E(s.name)} <span class="font-mono ds-text-muted">${E(s.reg || '')}</span></div><div class="ds-text-secondary">${E(s.tier)} • ${E(s.field)} • ${E(s.uni)} • ${E(String(s.year))}</div><div class="mt-1 ds-accent-text"><b>${E(s.approval || 'Approved')}</b></div><div class="mt-1.5">${btn('sch-ok', s.id, 'Approve')}${btn('sch-no', s.id, 'Reject', 'ds-card ds-text-primary')}${btn('sch-del', s.id, 'Delete', 'bg-red-600 text-white')}</div>`
+        )).join('')),
+        card(`Daily Posts (${allNews.length})`, allNews.map((n) => row(
+          `<div class="font-bold ds-text-primary">${E(n.title)}</div><div class="ds-text-secondary">${E(n.author)} • ${E(n.date)} • <b>${E(n.status || 'Approved')}</b></div><div class="mt-1.5">${btn('news-ok', n.id, 'Approve')}${btn('news-no', n.id, 'Reject', 'ds-card ds-text-primary')}${btn('news-del', n.id, 'Delete', 'bg-red-600 text-white')}</div>`
+        )).join('')),
+        card(`Suggestions (${suggestions.length})`, suggestions.map((s) => row(
+          `<div class="font-bold ds-text-primary">${E(s.name)}</div><div class="ds-text-secondary">${E(s.text)}</div><div class="mt-1.5">${btn('sug-ok', s.id, 'Show')}${btn('sug-no', s.id, 'Hide', 'ds-card ds-text-primary')}${btn('sug-del', s.id, 'Delete', 'bg-red-600 text-white')}</div>`
+        )).join('')),
+        card(`Subscribers (${subscribers.length})`, subscribers.map((s) => row(
+          `<span class="ds-text-secondary">${E(s.email)} • ${E(s.date || '')}</span> ${btn('sub-del', s.email, 'Remove', 'bg-red-600 text-white')}`
+        )).join('')),
+        card('NSAHEE New Board Members', boardMembers.map((m) => row(
+          `<b class="ds-text-primary">#${E(m.number)} ${E(m.name)}</b> <span class="ds-text-secondary">• ${E(m.role)}</span> ${btn('board-edit', m.id, 'Edit')}`
+        )).join(''))
+      ].join('');
+    }
+
+    // Live Map & 7-Stage Implementation Roadmap
+    function curPlace() {
+      return PLACES.find((p) => p.id === mapPlace) || PLACES[0];
+    }
+
+    function setMapPlace(id) {
+      mapPlace = id;
+      renderMap();
+    }
+
+    function setMapMode(m) {
+      mapMode = m;
+      renderMap();
+    }
+
+    function editMapQuery() {
+      runWithAdminAuth(async () => {
+        const cur = curPlace();
+        const v = await askTextModal('Map Search Query for ' + cur.label, mapQueries[cur.id] || cur.q);
+        if (v && v.trim()) {
+          mapQueries[cur.id] = v.trim();
+          saveState();
+          renderMap();
+        }
+      });
+    }
+
+    function renderMap() {
+      const w = document.getElementById('map-places');
+      if (!w) return;
+      const cur = curPlace(), q = mapQueries[cur.id] || cur.q;
+      const pill = (on) => on ? 'ds-accent-bg font-bold' : 'ds-subtle ds-text-primary font-semibold';
+      w.innerHTML = PLACES.map((p) => `<button type="button" onclick="setMapPlace('${p.id}')" class="px-3.5 py-1.5 rounded-full text-xs ${pill(p.id === cur.id)}">${escapeHtml(p.label)}</button>`).join('')
+        + `<span class="mx-1 ds-text-muted">|</span><button type="button" onclick="setMapMode('m')" class="px-3.5 py-1.5 rounded-full text-xs ${pill(mapMode === 'm')}">Map</button><button type="button" onclick="setMapMode('k')" class="px-3.5 py-1.5 rounded-full text-xs ${pill(mapMode === 'k')}">Satellite</button>`;
+      const f = document.getElementById('live-map');
+      const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&t=' + mapMode + '&z=12&ie=UTF8&iwloc=&output=embed';
+      if (f && f.getAttribute('src') !== src) f.setAttribute('src', src);
+      const o = document.getElementById('map-open');
+      if (o) o.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+      const d = document.getElementById('map-dir');
+      if (d) d.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+      const a = document.getElementById('map-admin');
+      if (a) a.innerHTML = `<button type="button" onclick="editMapQuery()" class="px-3 py-1 rounded-full ds-subtle ds-text-primary font-semibold">Edit map query</button>`;
+    }
+
+    function setImplStage(i) {
+      runWithAdminAuth(async () => {
+        const v = await askTextModal('Progress for Stage ' + (i + 1) + ' (0 to 100)', String(progress[i] || 0));
+        if (v !== null) {
+          progress[i] = Math.max(0, Math.min(100, Number(v) || 0));
+          saveState();
+          renderImpl();
+        }
+      });
+    }
+
+    function renderImpl() {
+      const h = document.getElementById('impl-list');
+      if (!h) return;
+      h.innerHTML = STAGES.map((t, i) => {
+        const v = Math.max(0, Math.min(100, Number(progress[i]) || 0));
+        return `<div><div class="flex items-center justify-between text-xs font-semibold ds-text-primary"><span>${i + 1}. ${escapeHtml(t)}</span><span>${v}% <button type="button" onclick="setImplStage(${i})" class="ml-2 px-2.5 py-0.5 rounded-full ds-subtle ds-text-primary text-[10px]">Set</button></span></div><div class="h-2 rounded-full ds-subtle overflow-hidden mt-1.5"><div class="h-full ds-accent-bg" style="width:${v}%"></div></div></div>`;
+      }).join('');
+    }
+
+    // Search & Activity Dropdown
+    function clearGlobalSearch() {
+      const inp = document.getElementById('global-search');
+      if (inp) inp.value = '';
+      document.getElementById('clear-search-btn')?.classList.add('hidden');
+      document.getElementById('search-results-dropdown')?.classList.add('hidden');
+    }
+
+    document.getElementById('global-search').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      const dd = document.getElementById('search-results-dropdown');
+      clearBtn.classList.toggle('hidden', !q);
+      if (!q) { dd.classList.add('hidden'); return; }
+
+      let html = '';
+      Object.entries(essays).forEach(([k, item]) => {
+        if (item.title.toLowerCase().includes(q) || item.paragraphs.join(' ').toLowerCase().includes(q)) {
+          html += `<div onclick="openEssayModal('${k}')" class="px-4 py-2.5 hover:bg-white/5 cursor-pointer border-b ds-border text-xs font-semibold ds-text-primary">${escapeHtml(item.title)}</div>`;
+        }
+      });
+      scholars.forEach((s) => {
+        if (s.name.toLowerCase().includes(q) || s.field.toLowerCase().includes(q) || s.uni.toLowerCase().includes(q)) {
+          html += `<div onclick="switchTab('scholars')" class="px-4 py-2.5 hover:bg-white/5 cursor-pointer border-b ds-border text-xs font-semibold ds-text-primary">${escapeHtml(s.name)} <span class="ds-accent-text">(${escapeHtml(s.tier)})</span></div>`;
+        }
+      });
+      boardMembers.forEach((m) => {
+        if (m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q)) {
+          html += `<div onclick="openBoardModal('${m.id}')" class="px-4 py-2.5 hover:bg-white/5 cursor-pointer border-b ds-border text-xs font-semibold ds-text-primary">${escapeHtml(m.name)} — ${escapeHtml(m.role)}</div>`;
+        }
+      });
+      dd.innerHTML = html || '<div class="p-3.5 text-xs ds-text-muted">No matching results.</div>';
+      dd.classList.remove('hidden');
+    });
+
+    function toggleNotifsDropdown() {
+      document.getElementById('notif-dropdown')?.classList.toggle('hidden');
+    }
+
+    function markAllNotifsRead() {
+      notifications = notifications.map((n) => ({ ...n, unread: false }));
+      saveState();
+      renderNotifications();
+    }
+
+    function addNotification(text) {
+      notifications.unshift({ text, time: 'Just now', unread: true });
+      if (notifications.length > 25) notifications.length = 25;
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const dot = document.getElementById('notif-dot');
+      const list = document.getElementById('notif-list');
+      if (dot) dot.classList.toggle('hidden', !notifications.some((n) => n.unread));
+      if (!list) return;
+      list.innerHTML = notifications.length
+        ? notifications.map((n) => `
+            <div class="p-3 text-xs ${n.unread ? 'ds-subtle' : ''}">
+              <div class="ds-text-primary font-medium">${escapeHtml(n.text)}</div>
+              <div class="text-[10px] ds-text-muted mt-0.5">${escapeHtml(n.time)}</div>
+            </div>
+          `).join('')
+        : '<div class="p-4 text-xs ds-text-muted">No recent activity.</div>';
+    }
+
+    function rerender() {
+      boardMembers.forEach((m) => {
+        const e = boardEdits[m.id];
+        if (e) {
+          if (e.name) m.name = e.name;
+          if (e.bio) m.bio = e.bio;
+        }
+      });
+      renderAllEssays();
+      renderBoard();
+      renderScholarsTable();
+      renderDashboard();
+      renderNews();
+      renderSuggestions();
+      renderNotifications();
+      renderAdminConsole();
+      renderMap();
+      renderImpl();
+      applyAllImages();
+      const sc = document.getElementById('sub-count');
+      if (sc) sc.textContent = String(subCount);
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('global-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add('hidden'), 5000);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    async function initPortal() {
+      document.getElementById('yr').textContent = String(new Date().getFullYear());
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+      buildPhotoGrid('grid-nyangore-view', 'nyangore-view', 8, 'Nyangore View');
+      buildPhotoGrid('grid-school-view', 'school-view', 6, 'School View');
+      buildPhotoGrid('grid-hospital-view', 'hospital-view', 6, 'Hospital View');
+      buildPhotoGrid('grid-market-view', 'market-view', 6, 'Market View');
+
+      loadStateSync();
+      rerender();
+      await hydrateFullPhotosFromDB();
+      recordSilentAccessEvent('Portal Access');
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPortal);
+    else initPortal();
+  </script>
+</body>
+</html>
