@@ -1,5 +1,7 @@
 # Nyangore Payam & NSAHEE Portal
 
+**Live Demo:** https://tongolbolpot.github.io/Nyangore-Payam-NSAHEE-Portal/
+
 A self-contained web portal for **Nyangore Payam** (Ulang County, Upper Nile State) and the **Nyangore Students Association for Higher Education and Excellence (NSAHEE)**. It brings together scholar tracking, NSAHEE board profiles, Boma map views, future planning notes, community dispatches, an expanded historical & vision chronicle, theme customization, and an interactive Live Chat AI assistant.
 
 ## Key Features
@@ -15,9 +17,9 @@ A self-contained web portal for **Nyangore Payam** (Ulang County, Upper Nile Sta
 
 ## Running & Publishing on GitHub
 
-1. **Create a Repository:** Create a new repository on GitHub and upload your `index.html` file (or rename your exported portal HTML file to `index.html`).
-2. **Enable GitHub Pages:** In your repository **Settings → Pages**, set the source branch to `main` (root `/`) and save to publish the site.
-3. **Local Preview:** Open `index.html` directly in any modern web browser—no build step or external server is required beyond fonts and Tailwind CSS if online.
+1. **Repository Files:** Keep `index.html` and `README.md` in the root of your repository on the `main` branch.
+2. **Enable GitHub Pages:** Go to **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, and save.
+3. **Local Preview:** Open `index.html` directly in any modern browser.
 
 ## Notes on Data & Privacy
 
